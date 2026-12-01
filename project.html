@@ -552,6 +552,7 @@
       <div class="reveal carousel-tabs" role="tablist" aria-label="项目切换" style="--reveal-delay: 0.05s">
         <button class="carousel-tab is-active" type="button" role="tab" aria-selected="true" aria-label="切换到项目：Music Hub">Music Hub</button>
         <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：jd-forge">jd-forge</button>
+        <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：site-release-workflow">site-release-workflow</button>
         <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：原神商业化分析">原神商业化分析</button>
         <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：数据赋能研究">数据赋能研究</button>
         <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：绿色供应链研究">绿色供应链研究</button>
@@ -725,7 +726,83 @@
           </div>
         </div>
       </article>
-      <!-- ============ 项目三 ============ -->
+      <!-- ============ 项目三：site-release-workflow（本仓库配套 Skill） ============ -->
+      <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
+        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 class="mb-2 text-2xl font-semibold text-foreground">site-release-workflow · 网站发布流程 Skill</h2>
+            <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+              <span class="inline-flex items-center gap-1.5">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                2026.12 ~ 至今（持续迭代）
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                项目角色：个人独立项目
+              </span>
+            </div>
+          </div>
+          <span class="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-muted-foreground">AI 工具开发</span>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
+            <i class="fa-regular fa-file-lines text-primary" aria-hidden="true"></i>
+            项目简介
+          </h3>
+          <div class="space-y-3 leading-relaxed text-muted-foreground">
+            <p>为本网站量身定制的 Agent Skill：把个人网站的迭代发布流程固化为可复用规程，实现「接收需求 → 修改 → 本地预览提审 → 用户批准后推送 GitHub → 自动同步资料库」的四阶段闭环。仓库是网站的「产物」，skill 是网站的「生产流程」，两者配套使用。</p>
+            <ul class="list-disc space-y-2 pl-5">
+              <li>设计「审核闸门」机制约束 Agent 行为：push 属对外发布动作，必须由用户明确批准后才执行，且绝不因超时未回复而自行推送。</li>
+              <li>将仓库特有约定沉淀到 references 文档：commit 规范、行尾（CRLF）处理、CJK 编码踩坑、页面卡片格式等，每次迭代直接复用，不再重复踩坑。</li>
+              <li>确立「GitHub 唯一事实源」纪律：推送成功后自动同步资料库副本，保持本地、GitHub、资料库三方一致，同步动作无需再次确认。</li>
+              <li>纯 Markdown 规程实现，方法论不依赖特定模型；随本仓库开源，README 提供安装与自定义路径说明。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
+            <i class="fa-solid fa-wrench text-primary" aria-hidden="true"></i>
+            主要工具与技能
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
+              <i class="fa-brands fa-markdown" aria-hidden="true"></i>
+              Markdown
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
+              <i class="fa-solid fa-robot" aria-hidden="true"></i>
+              Agent Skill 设计
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
+              <i class="fa-brands fa-git-alt" aria-hidden="true"></i>
+              Git / GitHub Pages
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
+              <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+              流程工程化
+            </span>
+          </div>
+        </div>
+
+        <div class="border-t border-border pt-6">
+          <h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-foreground">
+            <i class="fa-regular fa-folder-open text-primary" aria-hidden="true"></i>
+            项目文件
+          </h3>
+          <div class="download-drop rounded-2xl border-2 border-dashed border-border bg-muted/50 p-6 text-center">
+            <i class="fa-brands fa-github mb-4 text-4xl text-primary" aria-hidden="true"></i>
+            <h4 class="mb-4 text-xl font-semibold text-foreground">AshXie86 / MyResumeWeb · skills/site-release-workflow</h4>
+            <a id="repoLinkSiteReleaseWorkflow" href="https://github.com/AshXie86/MyResumeWeb/tree/main/skills/site-release-workflow" target="_blank" rel="noopener noreferrer"
+               class="btn-spring inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:brightness-95 hover:shadow-t-md">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              前往 GitHub 仓库
+            </a>
+          </div>
+        </div>
+      </article>
+      <!-- ============ 项目四 ============ -->
       <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
         <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -815,7 +892,7 @@
           </div>
         </div>
       </article>
-      <!-- ============ 项目四 ============ -->
+      <!-- ============ 项目五 ============ -->
       <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
         <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -914,7 +991,7 @@
         </div>
 
       </article>
-      <!-- ============ 项目五 ============ -->
+      <!-- ============ 项目六 ============ -->
       <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
         <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
