@@ -730,7 +730,7 @@
       <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
         <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h2 class="mb-2 text-2xl font-semibold text-foreground">site-release-workflow · 网站发布流程 Skill</h2>
+            <h2 class="mb-2 text-2xl font-semibold text-foreground">site-release-workflow · 自动化网站发布工作流</h2>
             <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-calendar" aria-hidden="true"></i>
@@ -753,9 +753,9 @@
           <div class="space-y-3 leading-relaxed text-muted-foreground">
             <p>为本网站量身定制的 Agent Skill：把个人网站的迭代发布流程固化为可复用规程，实现「接收需求 → 修改 → 本地预览提审 → 用户批准后推送 GitHub → 自动同步资料库」的四阶段闭环。仓库是网站的「产物」，skill 是网站的「生产流程」，两者配套使用。</p>
             <ul class="list-disc space-y-2 pl-5">
-              <li>设计「审核闸门」机制约束 Agent 行为：push 属对外发布动作，必须由用户明确批准后才执行，且绝不因超时未回复而自行推送。</li>
               <li>将仓库特有约定沉淀到 references 文档：commit 规范、行尾（CRLF）处理、CJK 编码踩坑、页面卡片格式等，每次迭代直接复用，不再重复踩坑。</li>
-              <li>确立「GitHub 唯一事实源」纪律：推送成功后自动同步资料库副本，保持本地、GitHub、资料库三方一致，同步动作无需再次确认。</li>
+              <li>设计「审核闸门」机制约束 Agent 行为：push 属对外发布动作，必须由用户明确批准后才执行。</li>
+              <li>推送成功后自动同步资料库副本，保持本地、GitHub、资料库三方一致，同步动作无需再次确认。</li>
               <li>纯 Markdown 规程实现，方法论不依赖特定模型；随本仓库开源，README 提供安装与自定义路径说明。</li>
             </ul>
           </div>
