@@ -472,33 +472,6 @@
     .project-slide.is-next { opacity: 0; }
   }
 
-  .carousel-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 5;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 9999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--c-primary);
-    color: var(--c-primary-foreground);
-    border: none;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-    transition: transform 0.3s, filter 0.3s;
-  }
-  .carousel-arrow:hover { filter: brightness(1.1); transform: translateY(-50%) scale(1.08); }
-  .carousel-arrow:active { transform: translateY(-50%) scale(0.95); }
-  .carousel-arrow.prev { left: 0; }
-  .carousel-arrow.next { right: 0; }
-  @media (max-width: 767px) {
-    .carousel-arrow { width: 2.25rem; height: 2.25rem; }
-    .carousel-arrow.prev { left: 0.25rem; }
-    .carousel-arrow.next { right: 0.25rem; }
-  }
 
   </style>
 </head>
@@ -584,7 +557,6 @@
         <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：绿色供应链研究">绿色供应链研究</button>
       </div>
       <div class="reveal carousel-stage" id="projectCarousel" style="--reveal-delay: 0.1s">
-        <button class="carousel-arrow prev" type="button" aria-label="上一个项目"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
       <!-- ============ 项目一：Music Hub（GitHub 开源） ============ -->
       <article class="project-slide is-active card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
         <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
@@ -1023,7 +995,6 @@
           </div>
         </div>
       </article>
-        <button class="carousel-arrow next" type="button" aria-label="下一个项目"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
       </div>
     </section>
   </main>
@@ -1128,8 +1099,6 @@
       if (!stage) return;
       var slides = Array.prototype.slice.call(stage.querySelectorAll('.project-slide'));
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.carousel-tab'));
-      var prevBtn = stage.querySelector('.carousel-arrow.prev');
-      var nextBtn = stage.querySelector('.carousel-arrow.next');
       var cur = 0;
 
       function pad(n) { var m = (n + slides.length) % slides.length; return m; }
@@ -1152,8 +1121,6 @@
 
       function go(n) { cur = pad(n); update(); }
 
-      prevBtn.addEventListener('click', function () { go(cur - 1); });
-      nextBtn.addEventListener('click', function () { go(cur + 1); });
       tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
 
       document.addEventListener('keydown', function (e) {
