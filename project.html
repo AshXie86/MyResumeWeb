@@ -1132,7 +1132,7 @@
       var nextBtn = stage.querySelector('.carousel-arrow.next');
       var cur = 0;
 
-      function pad(n) { return (n + slides.length) % slides.length; }
+      function pad(n) { var m = (n + slides.length) % slides.length; return m; }
 
       function update() {
         slides.forEach(function (el, i) {
