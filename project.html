@@ -397,6 +397,109 @@
       border: 3px solid var(--c-background);
     }
     ::-webkit-scrollbar-thumb:hover { background: var(--bg-500); }
+
+  /* ---------- 项目轮播 ---------- */
+  .carousel-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.75rem;
+    margin-bottom: 2rem;
+  }
+  .carousel-tab {
+    position: relative;
+    padding: 0.25rem 0;
+    font-size: 0.9rem;
+    color: var(--c-muted-foreground);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  .carousel-tab::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -0.55rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--c-primary);
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.3s;
+  }
+  .carousel-tab:hover { color: var(--c-foreground); }
+  .carousel-tab.is-active {
+    color: var(--c-foreground);
+    font-weight: 500;
+  }
+  .carousel-tab.is-active::before { transform: translateX(-50%) scale(1); }
+
+  .carousel-stage {
+    position: relative;
+    transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .project-slide {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(880px, calc(100% - 7.5rem));
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity;
+  }
+  .project-slide.is-active {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 3;
+  }
+  .project-slide.is-prev {
+    transform: translateX(calc(-50% - 42%)) scale(0.86) rotate(-4deg);
+    opacity: 0.4;
+    z-index: 2;
+  }
+  .project-slide.is-next {
+    transform: translateX(calc(-50% + 42%)) scale(0.86) rotate(4deg);
+    opacity: 0.4;
+    z-index: 2;
+  }
+  @media (max-width: 767px) {
+    .project-slide { width: 100%; }
+    .project-slide.is-prev,
+    .project-slide.is-next { opacity: 0; }
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--c-primary);
+    color: var(--c-primary-foreground);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    transition: transform 0.3s, filter 0.3s;
+  }
+  .carousel-arrow:hover { filter: brightness(1.1); transform: translateY(-50%) scale(1.08); }
+  .carousel-arrow:active { transform: translateY(-50%) scale(0.95); }
+  .carousel-arrow.prev { left: 0; }
+  .carousel-arrow.next { right: 0; }
+  @media (max-width: 767px) {
+    .carousel-arrow { width: 2.25rem; height: 2.25rem; }
+    .carousel-arrow.prev { left: 0.25rem; }
+    .carousel-arrow.next { right: 0.25rem; }
+  }
+
   </style>
 </head>
 
@@ -472,10 +575,106 @@
       </p>
     </header>
 
-    <section class="relative z-[2] flex flex-col gap-8">
+    <section class="relative z-[2]">
+      <div class="reveal carousel-tabs" role="tablist" aria-label="项目切换" style="--reveal-delay: 0.05s">
+        <button class="carousel-tab is-active" type="button" role="tab" aria-selected="true" aria-label="切换到项目：Music Hub">Music Hub</button>
+        <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：jd-forge">jd-forge</button>
+        <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：原神商业化分析">原神商业化分析</button>
+        <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：数据赋能研究">数据赋能研究</button>
+        <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：绿色供应链研究">绿色供应链研究</button>
+      </div>
+      <div class="reveal carousel-stage" id="projectCarousel" style="--reveal-delay: 0.1s">
+        <button class="carousel-arrow prev" type="button" aria-label="上一个项目"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <!-- ============ 项目一：Music Hub（GitHub 开源） ============ -->
+      <article class="project-slide is-active card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
+        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 class="mb-2 text-2xl font-semibold text-foreground">Music Hub · iOS 聚合音乐播放器</h2>
+            <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+              <span class="inline-flex items-center gap-1.5">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                2026.11 ~ 至今（持续迭代）
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                项目角色：个人独立项目（产品 / 设计 / 客户端 / 服务端）
+              </span>
+            </div>
+          </div>
+          <span class="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-muted-foreground">个人开发</span>
+        </div>
 
-      <!-- ============ 项目一：jd-forge（GitHub 开源） ============ -->
-      <article class="reveal card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8" style="--reveal-delay: 0.05s">
+        <div class="mb-6">
+          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
+            <i class="fa-regular fa-file-lines text-primary" aria-hidden="true"></i>
+            项目简介
+          </h3>
+          <div class="space-y-3 leading-relaxed text-muted-foreground">
+            <p>为解决音乐内容分散在多个平台的问题，从零设计并开发的 iOS 原生聚合音乐播放器：iPhone 端 SwiftUI 原生实现，配套部署在个人 Windows 电脑上的 Node.js 中转服务端。v1 已完整接入网易云并侧载真机日常使用（v0.1.0，已产出 6 个构建版本），QQ 音乐等更多平台按插件化架构预留接入切口。</p>
+            <ul class="list-disc space-y-2 pl-5">
+              <li>采用「App + 自部署中转服务端」的低耦合插件化架构：服务端以统一 JSON 契约与平台 Provider 模块对接社区公开接口，接口失效只需改服务端、无需重签 app；数据模型与路由从第一天就为多平台预留切口。</li>
+              <li>v1 完整接入网易云：扫码登录（cookie 持久化）、每日推荐与推荐歌单、聚合搜索（统一曲目模型、VIP 角标、灰色曲目置灰）、云歌单浏览与播放全部、跨平台解耦的本地收藏夹（SwiftData 持久化）。</li>
+              <li>播放内核基于 AVPlayer：流式播放、后台播放、锁屏 / 控制中心 Now Playing 控件、耳机线控与播放队列；UI 严格遵循 Apple HIG，用 iOS 26 原生 Liquid Glass 与 tabViewBottomAccessory 将迷你播放条融入玻璃底栏。</li>
+              <li>全程在 Windows 上完成 iOS 开发闭环：XcodeGen 管理工程，GitHub Actions macOS runner 远程构建 unsigned ipa，Sideloadly 免费签名侧载真机验证，实现「写码 → 云端构建 → 真机 → 反馈迭代」的自动化流水线。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
+            <i class="fa-solid fa-wrench text-primary" aria-hidden="true"></i>
+            主要工具与技能
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
+              <i class="fa-brands fa-swift" aria-hidden="true"></i>
+              Swift / SwiftUI
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
+              <i class="fa-solid fa-play" aria-hidden="true"></i>
+              AVPlayer
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
+              <i class="fa-solid fa-database" aria-hidden="true"></i>
+              SwiftData
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
+              <i class="fa-brands fa-node-js" aria-hidden="true"></i>
+              Node.js / Express
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
+              <i class="fa-solid fa-cube" aria-hidden="true"></i>
+              XcodeGen
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
+              <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+              GitHub Actions
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
+              <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+              Sideloadly
+            </span>
+          </div>
+        </div>
+
+        <div class="border-t border-border pt-6">
+          <h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-foreground">
+            <i class="fa-regular fa-folder-open text-primary" aria-hidden="true"></i>
+            项目文件
+          </h3>
+          <div class="download-drop rounded-2xl border-2 border-dashed border-border bg-muted/50 p-6 text-center">
+            <i class="fa-brands fa-github mb-4 text-4xl text-primary" aria-hidden="true"></i>
+            <h4 class="mb-4 text-xl font-semibold text-foreground">AshXie86 / music-hub-ios</h4>
+            <a id="repoLinkMusicHub" href="https://github.com/AshXie86/music-hub-ios" target="_blank" rel="noopener noreferrer"
+               class="btn-spring inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:brightness-95 hover:shadow-t-md">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              前往 GitHub 仓库
+            </a>
+          </div>
+        </div>
+      </article>
+      <!-- ============ 项目二：jd-forge（GitHub 开源） ============ -->
+      <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
         <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 class="mb-2 text-2xl font-semibold text-foreground">jd-forge · 招聘流程自动化 Skill</h2>
@@ -554,9 +753,8 @@
           </div>
         </div>
       </article>
-
-      <!-- ============ 项目二 ============ -->
-      <article class="reveal card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8" style="--reveal-delay: 0.1s">
+      <!-- ============ 项目三 ============ -->
+      <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
         <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 class="mb-2 text-2xl font-semibold text-foreground">《原神》商业化运营与竞品分析研究</h2>
@@ -645,9 +843,8 @@
           </div>
         </div>
       </article>
-
-      <!-- ============ 项目三 ============ -->
-      <article class="reveal card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8" style="--reveal-delay: 0.15s">
+      <!-- ============ 项目四 ============ -->
+      <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
         <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 class="mb-2 text-2xl font-semibold text-foreground">平台对竞争零售商的数据赋能策略研究</h2>
@@ -745,9 +942,8 @@
         </div>
 
       </article>
-
-      <!-- ============ 项目四 ============ -->
-      <article class="reveal card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8" style="--reveal-delay: 0.2s">
+      <!-- ============ 项目五 ============ -->
+      <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
         <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 class="mb-2 text-2xl font-semibold text-foreground">考虑政府补贴与区块链技术的绿色供应链决策研究</h2>
@@ -827,96 +1023,8 @@
           </div>
         </div>
       </article>
-
-      <!-- ============ 项目五：Music Hub（GitHub 开源） ============ -->
-      <article class="reveal card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8" style="--reveal-delay: 0.25s">
-        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h2 class="mb-2 text-2xl font-semibold text-foreground">Music Hub · iOS 聚合音乐播放器</h2>
-            <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span class="inline-flex items-center gap-1.5">
-                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                2026.11 ~ 至今（持续迭代）
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <i class="fa-regular fa-user" aria-hidden="true"></i>
-                项目角色：个人独立项目（产品 / 设计 / 客户端 / 服务端）
-              </span>
-            </div>
-          </div>
-          <span class="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-muted-foreground">个人开发</span>
-        </div>
-
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-file-lines text-primary" aria-hidden="true"></i>
-            项目简介
-          </h3>
-          <div class="space-y-3 leading-relaxed text-muted-foreground">
-            <p>为解决音乐内容分散在多个平台的问题，从零设计并开发的 iOS 原生聚合音乐播放器：iPhone 端 SwiftUI 原生实现，配套部署在个人 Windows 电脑上的 Node.js 中转服务端。v1 已完整接入网易云并侧载真机日常使用（v0.1.0，已产出 6 个构建版本），QQ 音乐等更多平台按插件化架构预留接入切口。</p>
-            <ul class="list-disc space-y-2 pl-5">
-              <li>采用「App + 自部署中转服务端」的低耦合插件化架构：服务端以统一 JSON 契约与平台 Provider 模块对接社区公开接口，接口失效只需改服务端、无需重签 app；数据模型与路由从第一天就为多平台预留切口。</li>
-              <li>v1 完整接入网易云：扫码登录（cookie 持久化）、每日推荐与推荐歌单、聚合搜索（统一曲目模型、VIP 角标、灰色曲目置灰）、云歌单浏览与播放全部、跨平台解耦的本地收藏夹（SwiftData 持久化）。</li>
-              <li>播放内核基于 AVPlayer：流式播放、后台播放、锁屏 / 控制中心 Now Playing 控件、耳机线控与播放队列；UI 严格遵循 Apple HIG，用 iOS 26 原生 Liquid Glass 与 tabViewBottomAccessory 将迷你播放条融入玻璃底栏。</li>
-              <li>全程在 Windows 上完成 iOS 开发闭环：XcodeGen 管理工程，GitHub Actions macOS runner 远程构建 unsigned ipa，Sideloadly 免费签名侧载真机验证，实现「写码 → 云端构建 → 真机 → 反馈迭代」的自动化流水线。</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-solid fa-wrench text-primary" aria-hidden="true"></i>
-            主要工具与技能
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
-              <i class="fa-brands fa-swift" aria-hidden="true"></i>
-              Swift / SwiftUI
-            </span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
-              <i class="fa-solid fa-play" aria-hidden="true"></i>
-              AVPlayer
-            </span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
-              <i class="fa-solid fa-database" aria-hidden="true"></i>
-              SwiftData
-            </span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
-              <i class="fa-brands fa-node-js" aria-hidden="true"></i>
-              Node.js / Express
-            </span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
-              <i class="fa-solid fa-cube" aria-hidden="true"></i>
-              XcodeGen
-            </span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
-              <i class="fa-solid fa-rotate" aria-hidden="true"></i>
-              GitHub Actions
-            </span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
-              <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
-              Sideloadly
-            </span>
-          </div>
-        </div>
-
-        <div class="border-t border-border pt-6">
-          <h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-folder-open text-primary" aria-hidden="true"></i>
-            项目文件
-          </h3>
-          <div class="download-drop rounded-2xl border-2 border-dashed border-border bg-muted/50 p-6 text-center">
-            <i class="fa-brands fa-github mb-4 text-4xl text-primary" aria-hidden="true"></i>
-            <h4 class="mb-4 text-xl font-semibold text-foreground">AshXie86 / music-hub-ios</h4>
-            <a id="repoLinkMusicHub" href="https://github.com/AshXie86/music-hub-ios" target="_blank" rel="noopener noreferrer"
-               class="btn-spring inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:brightness-95 hover:shadow-t-md">
-              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-              前往 GitHub 仓库
-            </a>
-          </div>
-        </div>
-      </article>
-
+        <button class="carousel-arrow next" type="button" aria-label="下一个项目"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
     </section>
   </main>
 
@@ -1009,6 +1117,60 @@
       }, { passive: true });
       onScroll();
 
+    })();
+  </script>
+
+<script>
+    (function () {
+      'use strict';
+
+      var stage = document.getElementById('projectCarousel');
+      if (!stage) return;
+      var slides = Array.prototype.slice.call(stage.querySelectorAll('.project-slide'));
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.carousel-tab'));
+      var prevBtn = stage.querySelector('.carousel-arrow.prev');
+      var nextBtn = stage.querySelector('.carousel-arrow.next');
+      var cur = 0;
+
+      function pad(n) { return (n + slides.length) % slides.length; }
+
+      function update() {
+        slides.forEach(function (el, i) {
+          el.classList.remove('is-active', 'is-prev', 'is-next');
+          if (i === cur) el.classList.add('is-active');
+          else if (i === pad(cur - 1)) el.classList.add('is-prev');
+          else if (i === pad(cur + 1)) el.classList.add('is-next');
+          el.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
+        });
+        tabs.forEach(function (t, i) {
+          t.classList.toggle('is-active', i === cur);
+          t.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+        });
+        var active = slides[cur];
+        requestAnimationFrame(function () { stage.style.height = active.offsetHeight + 'px'; });
+      }
+
+      function go(n) { cur = pad(n); update(); }
+
+      prevBtn.addEventListener('click', function () { go(cur - 1); });
+      nextBtn.addEventListener('click', function () { go(cur + 1); });
+      tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') go(cur - 1);
+        else if (e.key === 'ArrowRight') go(cur + 1);
+      });
+
+      var startX = 0;
+      stage.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 48) go(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      window.addEventListener('resize', update);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+      update();
     })();
   </script>
 
