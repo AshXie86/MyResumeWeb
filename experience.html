@@ -1174,8 +1174,9 @@
       layout();
       window.addEventListener('resize', layout);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-      if ('ResizeObserver' in window) {
-        var ro = new ResizeObserver(function () { layout(); });
+      var RO = window.ResizeObserver;
+      if (typeof RO === 'function') {
+        var ro = new RO(function () { layout(); });
         panels.forEach(function (p) { ro.observe(p); });
       }
     })();
