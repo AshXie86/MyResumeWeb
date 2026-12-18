@@ -18,6 +18,10 @@
             card: 'var(--c-card)',
             primary: 'var(--c-primary)',
             'primary-foreground': 'var(--c-primary-foreground)',
+            'primary-ink': 'var(--c-primary-ink)',
+            'invert-bg': 'var(--c-invert-bg)',
+            'invert-fg': 'var(--c-invert-fg)',
+            'invert-muted': 'var(--c-invert-muted)',
             secondary: 'var(--c-secondary)',
             accent: 'var(--c-accent)',
             muted: 'var(--c-muted)',
@@ -94,13 +98,17 @@
       --c-foreground: #1d1d1f;
       --c-card: #ffffff;
       --c-primary: #007aff;
+      --c-primary-ink: #0064d6;   /* 文字专用蓝（白底 5.5:1） */
       --c-primary-foreground: #ffffff;
       --c-secondary: #f2f2f7;
       --c-accent: #f7f7fa;
       --c-muted: #f2f2f7;
-      --c-muted-foreground: #8e8e93;
+      --c-muted-foreground: #6e6e73;
       --c-border: #e5e5ea;
       --c-success: #34c759;
+      --c-invert-bg: #1d1d1f;      /* 反色强调卡 */
+      --c-invert-fg: #f6f6f3;
+      --c-invert-muted: rgba(246, 246, 243, 0.66);
 
       /* --- 玻璃材质参数（浅色） --- */
       --glass-tint: rgba(255, 255, 255, 0.62);
@@ -133,6 +141,7 @@
       --c-foreground: #f5f5f7;
       --c-card: #1c1c1e;
       --c-primary: #2e8dff;
+      --c-primary-ink: #4da2ff;   /* 深色下文字蓝略提亮（卡片底 6.3:1） */
       --c-primary-foreground: #000000;
       --c-secondary: #1c1c1e;
       --c-accent: #2c2c2e;
@@ -140,6 +149,9 @@
       --c-muted-foreground: #8e8e93;
       --c-border: #3a3a3c;
       --c-success: #30d158;
+      --c-invert-bg: #2c2c2e;
+      --c-invert-fg: #f5f5f7;
+      --c-invert-muted: rgba(245, 245, 247, 0.62);
 
       --glass-tint: rgba(30, 30, 32, 0.58);
       --glass-border: rgba(255, 255, 255, 0.12);
@@ -398,81 +410,140 @@
     }
     ::-webkit-scrollbar-thumb:hover { background: var(--bg-500); }
 
-  /* ---------- 项目轮播 ---------- */
-  .carousel-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem 1.75rem;
-    margin-bottom: 2rem;
-  }
-  .carousel-tab {
-    position: relative;
-    padding: 0.25rem 0;
-    font-size: 0.9rem;
-    color: var(--c-muted-foreground);
-    background: none;
-    border: none;
-    cursor: pointer;
-    transition: color 0.3s;
-  }
-  .carousel-tab::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: -0.55rem;
-    width: 6px;
-    height: 6px;
-    border-radius: 9999px;
-    background: var(--c-primary);
-    transform: translateX(-50%) scale(0);
-    transition: transform 0.3s;
-  }
-  .carousel-tab:hover { color: var(--c-foreground); }
-  .carousel-tab.is-active {
-    color: var(--c-foreground);
-    font-weight: 500;
-  }
-  .carousel-tab.is-active::before { transform: translateX(-50%) scale(1); }
+  /* ---------- 项目索引 + 卡片牌堆 ---------- */
+  html, body { overflow-x: clip; }
 
-  .carousel-stage {
+  /* 牌堆：当前卡片在最前，后面两张空白牌背（.deck-ghost）斜着露边，其余卡片藏在堆底。
+     切换时 JS 改 data-slot：新卡片从堆位弹到最前，旧卡片退回堆里淡出。 */
+  .project-deck {
     position: relative;
-    transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 0;
+    overflow-x: visible;
+    overflow-y: clip;
+    transition: height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .project-slide {
+  .deck-ghost {
     position: absolute;
-    top: 0;
-    left: 50%;
-    width: min(880px, calc(100% - 7.5rem));
-    transform: translateX(-50%);
-    opacity: 0;
+    top: 14px;
+    left: 0;
+    right: 0;
+    height: calc(100% - 40px);
+    border-radius: 28px;
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    box-shadow: var(--s-sm);
+    transform-origin: 50% 100%;
     pointer-events: none;
-    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .deck-ghost--1 {
+    z-index: 2;
+    transform: translate3d(0, 14px, 0) rotate(1.6deg) scale(0.982);
+    opacity: 0.95;
+  }
+  .deck-ghost--2 {
+    z-index: 1;
+    transform: translate3d(0, 24px, 0) rotate(-2.1deg) scale(0.962);
+    opacity: 0.75;
+  }
+  .project-panel {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    right: 0;
+    transform-origin: 50% 100%;
+    transform: translate3d(0, 30px, 0) rotate(1.2deg) scale(0.945);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 3;
+    transition: transform 0.62s cubic-bezier(0.32, 1.24, 0.5, 1),
+                opacity 0.4s ease,
+                box-shadow 0.4s ease,
+                visibility 0s linear 0.4s;
     will-change: transform, opacity;
   }
-  .project-slide.is-active {
-    transform: translateX(-50%) scale(1);
+  .project-panel[data-slot="1"] {
+    transform: translate3d(0, 14px, 0) rotate(1.6deg) scale(0.982);
+    z-index: 5;
+  }
+  .project-panel[data-slot="2"] {
+    transform: translate3d(0, 24px, 0) rotate(-2.1deg) scale(0.962);
+    z-index: 4;
+  }
+  .project-panel.is-active {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
     opacity: 1;
+    visibility: visible;
+    z-index: 6;
     pointer-events: auto;
-    z-index: 3;
-  }
-  .project-slide.is-prev {
-    transform: translateX(calc(-50% - 42%)) scale(0.86) rotate(-4deg);
-    opacity: 0.4;
-    z-index: 2;
-  }
-  .project-slide.is-next {
-    transform: translateX(calc(-50% + 42%)) scale(0.86) rotate(4deg);
-    opacity: 0.4;
-    z-index: 2;
+    box-shadow: var(--s-hover);
+    transition: transform 0.62s cubic-bezier(0.32, 1.24, 0.5, 1),
+                opacity 0.4s ease,
+                box-shadow 0.4s ease,
+                visibility 0s;
   }
   @media (max-width: 767px) {
-    .project-slide { width: 100%; }
-    .project-slide.is-prev,
-    .project-slide.is-next { opacity: 0; }
+    .deck-ghost--1,
+    .project-panel[data-slot="1"] {
+      transform: translate3d(0, 10px, 0) rotate(1.1deg) scale(0.985);
+    }
+    .deck-ghost--2,
+    .project-panel[data-slot="2"] {
+      transform: translate3d(0, 18px, 0) rotate(-1.5deg) scale(0.968);
+    }
   }
 
+  .project-index-btn {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.9rem 0 0.9rem 1rem;
+    border-left: 1px solid var(--c-border);
+    background: none;
+    text-align: left;
+    color: var(--c-muted-foreground);
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease, padding-left 0.3s var(--ease-out-expo);
+  }
+  .project-index-btn .idx {
+    flex: none;
+    min-width: 1.4rem;
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, monospace;
+    font-size: 11px;
+    color: var(--c-muted-foreground);
+  }
+  .project-index-btn:hover { color: var(--c-foreground); }
+  .project-index-btn.is-active {
+    color: var(--c-foreground);
+    border-left: 2px solid var(--c-primary);
+    padding-left: calc(1rem - 1px);
+  }
+  .project-index-btn.is-active .idx { color: var(--c-primary-ink); }
 
+  .pill-tab {
+    flex: 0 0 auto;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--c-border);
+    background: var(--c-card);
+    color: var(--c-muted-foreground);
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .pill-tab.is-active {
+    background-color: var(--c-foreground);
+    border-color: var(--c-foreground);
+    color: var(--c-background);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-deck, .project-panel { transition: none; }
+  }
   </style>
 </head>
 
@@ -541,47 +612,110 @@
       <div class="glow-orb glow-orb--3"></div>
     </div>
 
-    <header class="relative z-[2] mb-12 text-center md:mb-16">
-      <h1 class="reveal mb-4 text-4xl font-semibold tracking-tight text-foreground md:text-5xl" style="--reveal-delay: 0.05s">项目展示</h1>
-      <p class="reveal mx-auto max-w-3xl text-lg leading-relaxed text-muted-foreground" style="--reveal-delay: 0.14s">
-        以下展示了我主导或深度参与的项目，涵盖电子商务、数据分析、博弈论建模与 AI 工具开发等领域。每个项目卡片包含完整的方法、工具与成果简介。
-      </p>
+    <header class="relative z-[2] mb-10 md:mb-14">
+      <p class="reveal font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground" style="--reveal-delay: 0.03s">Selected Work</p>
+      <div class="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-12">
+        <h1 class="reveal text-4xl font-semibold text-foreground md:text-6xl" style="--reveal-delay: 0.06s">项目展示</h1>
+        <p class="reveal max-w-xl text-base leading-relaxed text-muted-foreground md:text-right" style="--reveal-delay: 0.12s">
+          以下展示了我主导或深度参与的项目，涵盖电子商务、数据分析、博弈论建模与 AI 工具开发等领域。每个项目卡片包含完整的方法、工具与成果简介。
+        </p>
+      </div>
     </header>
 
-    <section class="relative z-[2]">
-      <div class="reveal carousel-tabs" role="tablist" aria-label="项目切换" style="--reveal-delay: 0.05s">
-        <button class="carousel-tab is-active" type="button" role="tab" aria-selected="true" aria-label="切换到项目：Music Hub">Music Hub</button>
-        <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：jd-forge">jd-forge</button>
-        <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：site-release-workflow">site-release-workflow</button>
-        <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：原神商业化分析">原神商业化分析</button>
-        <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：数据赋能研究">数据赋能研究</button>
-        <button class="carousel-tab" type="button" role="tab" aria-selected="false" aria-label="切换到项目：绿色供应链研究">绿色供应链研究</button>
+    <section class="relative z-[2]" aria-label="项目列表">
+      <!-- 移动端：横向胶囊标签 -->
+      <div class="reveal no-scrollbar -mx-1 mb-6 flex gap-2 overflow-x-auto px-1 pb-1 md:hidden" role="tablist" aria-label="项目切换" style="--reveal-delay: 0.04s">
+        <button type="button" class="project-tab pill-tab is-active" role="tab" id="ptab-m-1" aria-selected="true" aria-controls="panel-1" data-index="0">Music Hub</button>
+        <button type="button" class="project-tab pill-tab" role="tab" id="ptab-m-2" aria-selected="false" aria-controls="panel-2" data-index="1">jd-forge</button>
+        <button type="button" class="project-tab pill-tab" role="tab" id="ptab-m-3" aria-selected="false" aria-controls="panel-3" data-index="2">发布工作流</button>
+        <button type="button" class="project-tab pill-tab" role="tab" id="ptab-m-4" aria-selected="false" aria-controls="panel-4" data-index="3">原神商业化</button>
+        <button type="button" class="project-tab pill-tab" role="tab" id="ptab-m-5" aria-selected="false" aria-controls="panel-5" data-index="4">数据赋能研究</button>
+        <button type="button" class="project-tab pill-tab" role="tab" id="ptab-m-6" aria-selected="false" aria-controls="panel-6" data-index="5">绿色供应链研究</button>
       </div>
-      <div class="reveal carousel-stage" id="projectCarousel" style="--reveal-delay: 0.1s">
-      <!-- ============ 项目一：Music Hub（GitHub 开源） ============ -->
-      <article class="project-slide is-active card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
-        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h2 class="mb-2 text-2xl font-semibold text-foreground">Music Hub · iOS 聚合音乐播放器</h2>
-            <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span class="inline-flex items-center gap-1.5">
+
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10 lg:gap-14">
+        <!-- 桌面端：左侧索引 -->
+        <aside class="hidden md:block">
+          <div class="reveal sticky top-28" style="--reveal-delay: 0.06s">
+            <nav class="flex flex-col" role="tablist" aria-label="项目索引">
+        <button type="button" class="project-tab project-index-btn is-active" role="tab" id="ptab-1" aria-selected="true" aria-controls="panel-1" data-index="0">
+          <span class="idx">01</span>
+          <span class="min-w-0">
+            <span class="block text-[15px] font-medium leading-snug">Music Hub</span>
+            <span class="mt-1 block font-mono text-[11px] leading-snug opacity-75">2026.11 — 至今</span>
+          </span>
+        </button>
+        <button type="button" class="project-tab project-index-btn" role="tab" id="ptab-2" aria-selected="false" aria-controls="panel-2" data-index="1">
+          <span class="idx">02</span>
+          <span class="min-w-0">
+            <span class="block text-[15px] font-medium leading-snug">jd-forge</span>
+            <span class="mt-1 block font-mono text-[11px] leading-snug opacity-75">2026.10 — 11</span>
+          </span>
+        </button>
+        <button type="button" class="project-tab project-index-btn" role="tab" id="ptab-3" aria-selected="false" aria-controls="panel-3" data-index="2">
+          <span class="idx">03</span>
+          <span class="min-w-0">
+            <span class="block text-[15px] font-medium leading-snug">发布工作流</span>
+            <span class="mt-1 block font-mono text-[11px] leading-snug opacity-75">2026.12 — 至今</span>
+          </span>
+        </button>
+        <button type="button" class="project-tab project-index-btn" role="tab" id="ptab-4" aria-selected="false" aria-controls="panel-4" data-index="3">
+          <span class="idx">04</span>
+          <span class="min-w-0">
+            <span class="block text-[15px] font-medium leading-snug">原神商业化</span>
+            <span class="mt-1 block font-mono text-[11px] leading-snug opacity-75">2026.02 — 04</span>
+          </span>
+        </button>
+        <button type="button" class="project-tab project-index-btn" role="tab" id="ptab-5" aria-selected="false" aria-controls="panel-5" data-index="4">
+          <span class="idx">05</span>
+          <span class="min-w-0">
+            <span class="block text-[15px] font-medium leading-snug">数据赋能研究</span>
+            <span class="mt-1 block font-mono text-[11px] leading-snug opacity-75">2024.11 — 2025.09</span>
+          </span>
+        </button>
+        <button type="button" class="project-tab project-index-btn" role="tab" id="ptab-6" aria-selected="false" aria-controls="panel-6" data-index="5">
+          <span class="idx">06</span>
+          <span class="min-w-0">
+            <span class="block text-[15px] font-medium leading-snug">绿色供应链研究</span>
+            <span class="mt-1 block font-mono text-[11px] leading-snug opacity-75">2023.09 — 2024.03</span>
+          </span>
+        </button>
+            </nav>
+            <p class="mt-6 pl-4 font-mono text-[11px] uppercase tracking-[0.16em] leading-relaxed text-muted-foreground">06 Projects<br>2023 — 2026</p>
+          </div>
+        </aside>
+
+        <!-- 详情面板：卡片牌堆（点击索引 / 胶囊把后面的卡片抽到最前） -->
+        <div class="min-w-0">
+          <div class="project-deck" id="projectDeck">
+            <div class="deck-ghost deck-ghost--2" aria-hidden="true"></div>
+            <div class="deck-ghost deck-ghost--1" aria-hidden="true"></div>
+      <article class="project-panel is-active rounded-[28px] border border-border bg-card p-6 shadow-t-sm md:p-9" id="panel-1" role="tabpanel" aria-labelledby="ptab-1 ptab-m-1" aria-hidden="false">
+        <div class="flex flex-col gap-5 border-b border-border pb-7 md:flex-row md:items-start md:justify-between">
+          <div class="min-w-0">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-ink">Project 01 — 个人开发</p>
+            <h2 class="mt-3 text-2xl font-semibold leading-snug text-foreground md:text-[2rem]">Music Hub · iOS 聚合音乐播放器</h2>
+            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground"><span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                 2026.11 ~ 至今（持续迭代）
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-user" aria-hidden="true"></i>
                 项目角色：个人独立项目（产品 / 设计 / 客户端 / 服务端）
-              </span>
-            </div>
+              </span></div>
           </div>
-          <span class="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-muted-foreground">个人开发</span>
+          <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
+            <a id="repoLinkMusicHub" href="https://github.com/AshXie86/music-hub-ios" target="_blank" rel="noopener noreferrer"
+               class="btn-spring inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-90">
+              <i class="fa-brands fa-github text-sm" aria-hidden="true"></i>
+              前往 GitHub 仓库
+            </a>
+          </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-file-lines text-primary" aria-hidden="true"></i>
-            项目简介
-          </h3>
+        <div class="pt-6">
+<div class="mb-6">
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">01</span>概述</h3>
           <div class="space-y-3 leading-relaxed text-muted-foreground">
             <p>为解决音乐内容分散在多个平台的问题，从零设计并开发的 iOS 原生聚合音乐播放器：iPhone 端 SwiftUI 原生实现，配套部署在个人 Windows 电脑上的 Node.js 中转服务端。v1 已完整接入网易云并侧载真机日常使用（v0.1.0，已产出 6 个构建版本），QQ 音乐等更多平台按插件化架构预留接入切口。</p>
             <ul class="list-disc space-y-2 pl-5">
@@ -593,11 +727,8 @@
           </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-solid fa-wrench text-primary" aria-hidden="true"></i>
-            主要工具与技能
-          </h3>
+        <div>
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">02</span>工具</h3>
           <div class="flex flex-wrap gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
               <i class="fa-brands fa-swift" aria-hidden="true"></i>
@@ -629,47 +760,34 @@
             </span>
           </div>
         </div>
-
-        <div class="border-t border-border pt-6">
-          <h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-folder-open text-primary" aria-hidden="true"></i>
-            项目文件
-          </h3>
-          <div class="download-drop rounded-2xl border-2 border-dashed border-border bg-muted/50 p-6 text-center">
-            <i class="fa-brands fa-github mb-4 text-4xl text-primary" aria-hidden="true"></i>
-            <h4 class="mb-4 text-xl font-semibold text-foreground">AshXie86 / music-hub-ios</h4>
-            <a id="repoLinkMusicHub" href="https://github.com/AshXie86/music-hub-ios" target="_blank" rel="noopener noreferrer"
-               class="btn-spring inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:brightness-95 hover:shadow-t-md">
-              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-              前往 GitHub 仓库
-            </a>
-          </div>
         </div>
       </article>
-      <!-- ============ 项目二：jd-forge（GitHub 开源） ============ -->
-      <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
-        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h2 class="mb-2 text-2xl font-semibold text-foreground">jd-forge · 招聘流程自动化 Skill</h2>
-            <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span class="inline-flex items-center gap-1.5">
+      <article class="project-panel rounded-[28px] border border-border bg-card p-6 shadow-t-sm md:p-9" id="panel-2" role="tabpanel" aria-labelledby="ptab-2 ptab-m-2" aria-hidden="true">
+        <div class="flex flex-col gap-5 border-b border-border pb-7 md:flex-row md:items-start md:justify-between">
+          <div class="min-w-0">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-ink">Project 02 — AI 工具开发</p>
+            <h2 class="mt-3 text-2xl font-semibold leading-snug text-foreground md:text-[2rem]">jd-forge · 招聘流程自动化 Skill</h2>
+            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground"><span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                 2026.10 ~ 2026.11
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-user" aria-hidden="true"></i>
                 项目角色：个人独立项目
-              </span>
-            </div>
+              </span></div>
           </div>
-          <span class="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-muted-foreground">AI 工具开发</span>
+          <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
+            <a id="repoLinkJdForge" href="https://github.com/AshXie86/jd-forge" target="_blank" rel="noopener noreferrer"
+               class="btn-spring inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-90">
+              <i class="fa-brands fa-github text-sm" aria-hidden="true"></i>
+              前往 GitHub 仓库
+            </a>
+          </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-file-lines text-primary" aria-hidden="true"></i>
-            项目简介
-          </h3>
+        <div class="pt-6">
+<div class="mb-6">
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">01</span>概述</h3>
           <div class="space-y-3 leading-relaxed text-muted-foreground">
             <p>面向招聘场景的文档生成工作流：把业务方的口头需求、残缺字段与受限的薪酬信息，转化为可发布、可溯源、可审计的标准 JD。以 Agent Skill 形式实现，方法论本身不依赖特定模型，已在 GitHub 开源。</p>
             <ul class="list-disc space-y-2 pl-5">
@@ -681,11 +799,8 @@
           </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-solid fa-wrench text-primary" aria-hidden="true"></i>
-            主要工具与技能
-          </h3>
+        <div>
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">02</span>工具</h3>
           <div class="flex flex-wrap gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
               <i class="fa-brands fa-python" aria-hidden="true"></i>
@@ -709,47 +824,34 @@
             </span>
           </div>
         </div>
-
-        <div class="border-t border-border pt-6">
-          <h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-folder-open text-primary" aria-hidden="true"></i>
-            项目文件
-          </h3>
-          <div class="download-drop rounded-2xl border-2 border-dashed border-border bg-muted/50 p-6 text-center">
-            <i class="fa-brands fa-github mb-4 text-4xl text-primary" aria-hidden="true"></i>
-            <h4 class="mb-4 text-xl font-semibold text-foreground">AshXie86 / jd-forge</h4>
-            <a id="repoLinkJdForge" href="https://github.com/AshXie86/jd-forge" target="_blank" rel="noopener noreferrer"
-               class="btn-spring inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:brightness-95 hover:shadow-t-md">
-              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-              前往 GitHub 仓库
-            </a>
-          </div>
         </div>
       </article>
-      <!-- ============ 项目三：site-release-workflow（本仓库配套 Skill） ============ -->
-      <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
-        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h2 class="mb-2 text-2xl font-semibold text-foreground">site-release-workflow · 自动化网站发布工作流</h2>
-            <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span class="inline-flex items-center gap-1.5">
+      <article class="project-panel rounded-[28px] border border-border bg-card p-6 shadow-t-sm md:p-9" id="panel-3" role="tabpanel" aria-labelledby="ptab-3 ptab-m-3" aria-hidden="true">
+        <div class="flex flex-col gap-5 border-b border-border pb-7 md:flex-row md:items-start md:justify-between">
+          <div class="min-w-0">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-ink">Project 03 — AI 工具开发</p>
+            <h2 class="mt-3 text-2xl font-semibold leading-snug text-foreground md:text-[2rem]">site-release-workflow · 自动化网站发布工作流</h2>
+            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground"><span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                 2026.12 ~ 至今（持续迭代）
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-user" aria-hidden="true"></i>
                 项目角色：个人独立项目
-              </span>
-            </div>
+              </span></div>
           </div>
-          <span class="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-muted-foreground">AI 工具开发</span>
+          <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
+            <a id="repoLinkSiteReleaseWorkflow" href="https://github.com/AshXie86/MyResumeWeb/tree/main/skills/site-release-workflow" target="_blank" rel="noopener noreferrer"
+               class="btn-spring inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-90">
+              <i class="fa-brands fa-github text-sm" aria-hidden="true"></i>
+              前往 GitHub 仓库
+            </a>
+          </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-file-lines text-primary" aria-hidden="true"></i>
-            项目简介
-          </h3>
+        <div class="pt-6">
+<div class="mb-6">
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">01</span>概述</h3>
           <div class="space-y-3 leading-relaxed text-muted-foreground">
             <p>为本网站量身定制的 Agent Skill：把个人网站的迭代发布流程固化为可复用规程，实现「接收需求 → 修改 → 本地预览提审 → 用户批准后推送 GitHub → 自动同步资料库」的四阶段闭环。仓库是网站的「产物」，skill 是网站的「生产流程」，两者配套使用。</p>
             <ul class="list-disc space-y-2 pl-5">
@@ -761,11 +863,8 @@
           </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-solid fa-wrench text-primary" aria-hidden="true"></i>
-            主要工具与技能
-          </h3>
+        <div>
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">02</span>工具</h3>
           <div class="flex flex-wrap gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
               <i class="fa-brands fa-markdown" aria-hidden="true"></i>
@@ -785,47 +884,36 @@
             </span>
           </div>
         </div>
-
-        <div class="border-t border-border pt-6">
-          <h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-folder-open text-primary" aria-hidden="true"></i>
-            项目文件
-          </h3>
-          <div class="download-drop rounded-2xl border-2 border-dashed border-border bg-muted/50 p-6 text-center">
-            <i class="fa-brands fa-github mb-4 text-4xl text-primary" aria-hidden="true"></i>
-            <h4 class="mb-4 text-xl font-semibold text-foreground">AshXie86 / MyResumeWeb · skills/site-release-workflow</h4>
-            <a id="repoLinkSiteReleaseWorkflow" href="https://github.com/AshXie86/MyResumeWeb/tree/main/skills/site-release-workflow" target="_blank" rel="noopener noreferrer"
-               class="btn-spring inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:brightness-95 hover:shadow-t-md">
-              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-              前往 GitHub 仓库
-            </a>
-          </div>
         </div>
       </article>
-      <!-- ============ 项目四 ============ -->
-      <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
-        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h2 class="mb-2 text-2xl font-semibold text-foreground">《原神》商业化运营与竞品分析研究</h2>
-            <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span class="inline-flex items-center gap-1.5">
+      <article class="project-panel rounded-[28px] border border-border bg-card p-6 shadow-t-sm md:p-9" id="panel-4" role="tabpanel" aria-labelledby="ptab-4 ptab-m-4" aria-hidden="true">
+        <div class="flex flex-col gap-5 border-b border-border pb-7 md:flex-row md:items-start md:justify-between">
+          <div class="min-w-0">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-ink">Project 04 — 商业分析</p>
+            <h2 class="mt-3 text-2xl font-semibold leading-snug text-foreground md:text-[2rem]">《原神》商业化运营与竞品分析研究</h2>
+            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground"><span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                 2026.02 ~ 2026.04
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-user" aria-hidden="true"></i>
                 项目角色：个人独立项目
-              </span>
-            </div>
+              </span></div>
           </div>
-          <span class="rounded-full bg-primary px-3 py-1 text-sm font-medium text-primary-foreground">商业分析</span>
+          <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
+            <a id="downloadLinkGenshin" href="https://raw.githubusercontent.com/AshXie86/MyResumeWeb/main/assets/documents/%E5%8E%9F%E7%A5%9E%E5%95%86%E4%B8%9A%E5%8C%96%E8%BF%90%E8%90%A5%E7%AB%9E%E5%93%81%E5%88%86%E6%9E%90%E7%A0%94%E7%A9%B6(1).pdf" download="原神商业化运营与竞品分析研究报告.pdf"
+               class="btn-spring inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-90">
+              <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
+              下载报告 PDF
+            </a>
+            <span class="font-mono text-[11px] text-muted-foreground">PDF · 约 1.2 MB</span>
+            <p class="max-w-[15rem] text-[11px] leading-relaxed text-muted-foreground md:text-right">浏览器下载，勿用微信 / QQ；首次点击可能迟缓数秒。</p>
+          </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-file-lines text-primary" aria-hidden="true"></i>
-            项目简介
-          </h3>
+        <div class="pt-6">
+<div class="mb-6">
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">01</span>概述</h3>
           <div class="space-y-3 leading-relaxed text-muted-foreground">
             <p>本项目针对热门二次元游戏《原神》进行深度商业化复盘，通过拆解用户付费路径与抽卡机制，总结其长线运营与收入增长模型，并提出商业化优化策略。</p>
             <ul class="list-disc space-y-2 pl-5">
@@ -838,10 +926,7 @@
         </div>
 
         <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-solid fa-flask text-primary" aria-hidden="true"></i>
-            核心方法
-          </h3>
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">02</span>方法</h3>
           <div class="flex flex-wrap gap-2">
             <span class="inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">用户转化漏斗</span>
             <span class="inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">Gacha模型分析</span>
@@ -850,11 +935,8 @@
           </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-solid fa-wrench text-primary" aria-hidden="true"></i>
-            使用工具
-          </h3>
+        <div>
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">03</span>工具</h3>
           <div class="flex flex-wrap gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
               <i class="fa-solid fa-robot" aria-hidden="true"></i>
@@ -866,56 +948,36 @@
             </span>
           </div>
         </div>
-
-        <div class="border-t border-border pt-6">
-          <h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-folder-open text-primary" aria-hidden="true"></i>
-            项目文件
-          </h3>
-          <div class="download-drop rounded-2xl border-2 border-dashed border-border bg-muted/50 p-6 text-center">
-            <i class="fa-regular fa-file-lines mb-4 text-4xl text-primary" aria-hidden="true"></i>
-            <h4 class="mb-2 text-xl font-semibold text-foreground">《原神》商业化运营与竞品分析研究</h4>
-            <p class="mb-4 text-muted-foreground">点击下方按钮下载完整分析报告</p>
-            <a id="downloadLinkGenshin" href="https://raw.githubusercontent.com/AshXie86/MyResumeWeb/main/assets/documents/%E5%8E%9F%E7%A5%9E%E5%95%86%E4%B8%9A%E5%8C%96%E8%BF%90%E8%90%A5%E7%AB%9E%E5%93%81%E5%88%86%E6%9E%90%E7%A0%94%E7%A9%B6(1).pdf" download="原神商业化运营与竞品分析研究报告.pdf"
-               class="btn-spring inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:brightness-95 hover:shadow-t-md">
-              <i class="fa-solid fa-download" aria-hidden="true"></i>
-              下载报告
-            </a>
-            <p class="mt-3 text-sm text-muted-foreground">文件大小: 约 1.2 MB | PDF格式</p>
-          </div>
-          <div class="mt-4 rounded-xl bg-secondary p-4">
-            <h4 class="mb-2 flex items-center gap-2 font-medium text-foreground">
-              <i class="fa-solid fa-circle-info text-primary" aria-hidden="true"></i>
-              下载说明
-            </h4>
-            <p class="text-sm leading-relaxed text-muted-foreground">请使用浏览器下载，不要使用微信或QQ下载。首次点击下载时，你可能会发现浏览器反应迟缓，几秒后即可恢复正常。</p>
-          </div>
         </div>
       </article>
-      <!-- ============ 项目五 ============ -->
-      <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
-        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h2 class="mb-2 text-2xl font-semibold text-foreground">平台对竞争零售商的数据赋能策略研究</h2>
-            <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span class="inline-flex items-center gap-1.5">
+      <article class="project-panel rounded-[28px] border border-border bg-card p-6 shadow-t-sm md:p-9" id="panel-5" role="tabpanel" aria-labelledby="ptab-5 ptab-m-5" aria-hidden="true">
+        <div class="flex flex-col gap-5 border-b border-border pb-7 md:flex-row md:items-start md:justify-between">
+          <div class="min-w-0">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-ink">Project 05 — 学术研究</p>
+            <h2 class="mt-3 text-2xl font-semibold leading-snug text-foreground md:text-[2rem]">平台对竞争零售商的数据赋能策略研究</h2>
+            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground"><span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                 2024.11 ~ 2025.09
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-user-group" aria-hidden="true"></i>
                 项目角色：科研成员
-              </span>
-            </div>
+              </span></div>
           </div>
-          <span class="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-muted-foreground">学术研究</span>
+          <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
+            <a id="downloadLink" href="https://raw.githubusercontent.com/AshXie86/MyResumeWeb/main/assets/documents/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf" download="平台对竞争零售商的数据赋能策略研究_实验报告.pdf"
+               class="btn-spring inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-90">
+              <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
+              下载报告 PDF
+            </a>
+            <span class="font-mono text-[11px] text-muted-foreground">PDF · 约 1.4 MB</span>
+            <p class="max-w-[15rem] text-[11px] leading-relaxed text-muted-foreground md:text-right">浏览器下载，勿用微信 / QQ；首次点击可能迟缓数秒。</p>
+          </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-file-lines text-primary" aria-hidden="true"></i>
-            项目简介
-          </h3>
+        <div class="pt-6">
+<div class="mb-6">
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">01</span>概述</h3>
           <div class="space-y-3 leading-relaxed text-muted-foreground">
             <p>本研究聚焦于电商平台数据赋能对商家竞争与市场定价的影响机制。通过构建平台—零售商—消费者三层决策模型，深入分析不同数据赋能策略下的市场竞争动态。</p>
             <ul class="list-disc space-y-2 pl-5">
@@ -928,10 +990,7 @@
         </div>
 
         <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-solid fa-flask text-primary" aria-hidden="true"></i>
-            研究方法
-          </h3>
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">02</span>方法</h3>
           <div class="flex flex-wrap gap-2">
             <span class="inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">博弈论建模</span>
             <span class="inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">数值模拟</span>
@@ -940,11 +999,8 @@
           </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-solid fa-wrench text-primary" aria-hidden="true"></i>
-            使用工具
-          </h3>
+        <div>
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">03</span>工具</h3>
           <div class="flex flex-wrap gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
               <i class="fa-solid fa-calculator" aria-hidden="true"></i>
@@ -964,57 +1020,36 @@
             </span>
           </div>
         </div>
-
-        <div class="border-t border-border pt-6">
-          <h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-folder-open text-primary" aria-hidden="true"></i>
-            项目文件
-          </h3>
-          <div class="download-drop rounded-2xl border-2 border-dashed border-border bg-muted/50 p-6 text-center">
-            <i class="fa-regular fa-file-lines mb-4 text-4xl text-primary" aria-hidden="true"></i>
-            <h4 class="mb-2 text-xl font-semibold text-foreground">平台对竞争零售商的数据赋能策略研究 实验报告</h4>
-            <p class="mb-4 text-muted-foreground">点击下方按钮下载完整的实验报告</p>
-            <a id="downloadLink" href="https://raw.githubusercontent.com/AshXie86/MyResumeWeb/main/assets/documents/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf" download="平台对竞争零售商的数据赋能策略研究_实验报告.pdf"
-               class="btn-spring inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:brightness-95 hover:shadow-t-md">
-              <i class="fa-solid fa-download" aria-hidden="true"></i>
-              下载PDF报告
-            </a>
-            <p class="mt-3 text-sm text-muted-foreground">文件大小: 约 1.4 MB | PDF格式</p>
-          </div>
-          <div class="mt-4 rounded-xl bg-secondary p-4">
-            <h4 class="mb-2 flex items-center gap-2 font-medium text-foreground">
-              <i class="fa-solid fa-circle-info text-primary" aria-hidden="true"></i>
-              下载说明
-            </h4>
-            <p class="text-sm leading-relaxed text-muted-foreground">请使用浏览器下载，不要使用微信或QQ下载。首次点击下载时，你可能会发现浏览器反应迟缓，几秒后即可恢复正常。</p>
-          </div>
         </div>
-
       </article>
-      <!-- ============ 项目六 ============ -->
-      <article class="project-slide card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm md:p-8">
-        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h2 class="mb-2 text-2xl font-semibold text-foreground">考虑政府补贴与区块链技术的绿色供应链决策研究</h2>
-            <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span class="inline-flex items-center gap-1.5">
+      <article class="project-panel rounded-[28px] border border-border bg-card p-6 shadow-t-sm md:p-9" id="panel-6" role="tabpanel" aria-labelledby="ptab-6 ptab-m-6" aria-hidden="true">
+        <div class="flex flex-col gap-5 border-b border-border pb-7 md:flex-row md:items-start md:justify-between">
+          <div class="min-w-0">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-ink">Project 06 — 学术研究</p>
+            <h2 class="mt-3 text-2xl font-semibold leading-snug text-foreground md:text-[2rem]">考虑政府补贴与区块链技术的绿色供应链决策研究</h2>
+            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground"><span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                 2023.09 ~ 2024.03
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-user-group" aria-hidden="true"></i>
                 项目角色：科研成员
-              </span>
-            </div>
+              </span></div>
           </div>
-          <span class="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-muted-foreground">学术研究</span>
+          <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
+            <a id="downloadLinkGreenSupply" href="https://raw.githubusercontent.com/AshXie86/MyResumeWeb/main/assets/documents/Research on green supply chain decision-making considering government subsidies and blockchain technology.pdf" download="考虑政府补贴与区块链技术的绿色供应链决策研究.pdf"
+               class="btn-spring inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-90">
+              <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
+              下载报告 PDF
+            </a>
+            <span class="font-mono text-[11px] text-muted-foreground">PDF · 约 1.8 MB</span>
+            <p class="max-w-[15rem] text-[11px] leading-relaxed text-muted-foreground md:text-right">浏览器下载，勿用微信 / QQ；首次点击可能迟缓数秒。</p>
+          </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-file-lines text-primary" aria-hidden="true"></i>
-            项目简介
-          </h3>
+        <div class="pt-6">
+<div class="mb-6">
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">01</span>概述</h3>
           <div class="space-y-3 leading-relaxed text-muted-foreground">
             <p>本研究聚焦于政府补贴政策与区块链技术对绿色供应链决策的影响机制。通过构建博弈模型，深入分析不同政策与技术环境下企业的最优策略选择。</p>
             <ul class="list-disc space-y-2 pl-5">
@@ -1026,11 +1061,8 @@
           </div>
         </div>
 
-        <div class="mb-6">
-          <h3 class="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-solid fa-wrench text-primary" aria-hidden="true"></i>
-            主要工具与技能
-          </h3>
+        <div>
+          <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">02</span>工具</h3>
           <div class="flex flex-wrap gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
               <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
@@ -1046,32 +1078,10 @@
             </span>
           </div>
         </div>
-
-        <div class="border-t border-border pt-6">
-          <h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <i class="fa-regular fa-folder-open text-primary" aria-hidden="true"></i>
-            项目文件
-          </h3>
-          <div class="download-drop rounded-2xl border-2 border-dashed border-border bg-muted/50 p-6 text-center">
-            <i class="fa-regular fa-file-lines mb-4 text-4xl text-primary" aria-hidden="true"></i>
-            <h4 class="mb-2 text-xl font-semibold text-foreground">Research on green supply chain decision-making considering government subsidies and blockchain technology</h4>
-            <p class="mb-4 text-muted-foreground">点击下方按钮下载完整研究报告</p>
-            <a id="downloadLinkGreenSupply" href="https://raw.githubusercontent.com/AshXie86/MyResumeWeb/main/assets/documents/Research on green supply chain decision-making considering government subsidies and blockchain technology.pdf" download="考虑政府补贴与区块链技术的绿色供应链决策研究.pdf"
-               class="btn-spring inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:brightness-95 hover:shadow-t-md">
-              <i class="fa-solid fa-download" aria-hidden="true"></i>
-              下载报告
-            </a>
-            <p class="mt-3 text-sm text-muted-foreground">文件大小: 约 1.8 MB | PDF格式</p>
-          </div>
-          <div class="mt-4 rounded-xl bg-secondary p-4">
-            <h4 class="mb-2 flex items-center gap-2 font-medium text-foreground">
-              <i class="fa-solid fa-circle-info text-primary" aria-hidden="true"></i>
-              下载说明
-            </h4>
-            <p class="text-sm leading-relaxed text-muted-foreground">请使用浏览器下载，不要使用微信或QQ下载。首次点击下载时，你可能会发现浏览器反应迟缓，几秒后即可恢复正常。</p>
-          </div>
         </div>
       </article>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1172,49 +1182,87 @@
     (function () {
       'use strict';
 
-      var stage = document.getElementById('projectCarousel');
-      if (!stage) return;
-      var slides = Array.prototype.slice.call(stage.querySelectorAll('.project-slide'));
-      var tabs = Array.prototype.slice.call(document.querySelectorAll('.carousel-tab'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.project-panel'));
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.project-tab'));
+      var deck = document.getElementById('projectDeck');
+      if (!panels.length || !tabs.length || !deck) return;
+
       var cur = 0;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      function pad(n) { var m = (n + slides.length) % slides.length; return m; }
-
-      function update() {
-        slides.forEach(function (el, i) {
-          el.classList.remove('is-active', 'is-prev', 'is-next');
-          if (i === cur) el.classList.add('is-active');
-          else if (i === pad(cur - 1)) el.classList.add('is-prev');
-          else if (i === pad(cur + 1)) el.classList.add('is-next');
-          el.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
-        });
-        tabs.forEach(function (t, i) {
-          t.classList.toggle('is-active', i === cur);
-          t.setAttribute('aria-selected', i === cur ? 'true' : 'false');
-        });
-        var active = slides[cur];
-        requestAnimationFrame(function () { stage.style.height = active.offsetHeight + 'px'; });
+      /* 牌堆容器高度 = 当前卡片高度 + 上下露边余量（顶 14 / 底 26） */
+      function layout() {
+        var active = panels[cur];
+        deck.style.height = (active.offsetHeight + 40) + 'px';
       }
 
-      function go(n) { cur = pad(n); update(); }
+      /* 按与当前卡片的顺序距离分配堆位：0 最前，1/2 斜露在后，3 藏底 */
+      function paint() {
+        panels.forEach(function (p, i) {
+          var d = (i - cur + panels.length) % panels.length;
+          var on = d === 0;
+          p.classList.toggle('is-active', on);
+          p.setAttribute('data-slot', d > 2 ? '3' : String(d));
+          p.setAttribute('aria-hidden', on ? 'false' : 'true');
+          if ('inert' in p) p.inert = !on;
+        });
+        tabs.forEach(function (t) {
+          var on = parseInt(t.getAttribute('data-index'), 10) === cur;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+        });
+      }
 
-      tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+      function go(n) {
+        var m = ((n % panels.length) + panels.length) % panels.length;
+        if (m === cur) return;
+        cur = m;
+        paint();
+        window.requestAnimationFrame(layout);
+        var activePill = document.querySelector('.pill-tab.is-active');
+        if (activePill && activePill.offsetParent !== null && activePill.scrollIntoView) {
+          activePill.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          go(parseInt(t.getAttribute('data-index'), 10));
+        });
+      });
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft') go(cur - 1);
         else if (e.key === 'ArrowRight') go(cur + 1);
       });
 
-      var startX = 0;
-      stage.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
-      stage.addEventListener('touchend', function (e) {
-        var dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 48) go(cur + (dx < 0 ? 1 : -1));
+      /* 移动端：在卡片上左右滑动切换项目（横向位移需明显大于纵向，避免干扰页面滚动） */
+      var touchX = 0;
+      var touchY = 0;
+      deck.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+      }, { passive: true });
+      deck.addEventListener('touchend', function (e) {
+        var t = e.changedTouches[0];
+        if (!t) return;
+        var dx = t.clientX - touchX;
+        var dy = t.clientY - touchY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          go(cur + (dx < 0 ? 1 : -1));
+        }
       }, { passive: true });
 
-      window.addEventListener('resize', update);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
-      update();
+      paint();
+      layout();
+      window.addEventListener('resize', layout);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+      if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(function () { layout(); });
+        panels.forEach(function (p) { ro.observe(p); });
+      }
     })();
   </script>
 

@@ -18,6 +18,10 @@
             card: 'var(--c-card)',
             primary: 'var(--c-primary)',
             'primary-foreground': 'var(--c-primary-foreground)',
+            'primary-ink': 'var(--c-primary-ink)',
+            'invert-bg': 'var(--c-invert-bg)',
+            'invert-fg': 'var(--c-invert-fg)',
+            'invert-muted': 'var(--c-invert-muted)',
             secondary: 'var(--c-secondary)',
             accent: 'var(--c-accent)',
             muted: 'var(--c-muted)',
@@ -78,13 +82,17 @@
       --c-foreground: #1d1d1f;
       --c-card: #ffffff;
       --c-primary: #007aff;
+      --c-primary-ink: #0064d6;   /* 文字专用蓝（白底 5.5:1） */
       --c-primary-foreground: #ffffff;
       --c-secondary: #f2f2f7;
       --c-accent: #f7f7fa;
       --c-muted: #f2f2f7;
-      --c-muted-foreground: #8e8e93;
+      --c-muted-foreground: #6e6e73;
       --c-border: #e5e5ea;
       --c-success: #34c759;
+      --c-invert-bg: #1d1d1f;      /* 反色强调卡 */
+      --c-invert-fg: #f6f6f3;
+      --c-invert-muted: rgba(246, 246, 243, 0.66);
 
       /* --- 玻璃材质参数（浅色） --- */
       --glass-tint: rgba(255, 255, 255, 0.62);
@@ -115,6 +123,7 @@
       --c-foreground: #f5f5f7;
       --c-card: #1c1c1e;
       --c-primary: #2e8dff;
+      --c-primary-ink: #4da2ff;   /* 深色下文字蓝略提亮（卡片底 6.3:1） */
       --c-primary-foreground: #000000;
       --c-secondary: #1c1c1e;
       --c-accent: #2c2c2e;
@@ -122,6 +131,9 @@
       --c-muted-foreground: #8e8e93;
       --c-border: #3a3a3c;
       --c-success: #30d158;
+      --c-invert-bg: #2c2c2e;
+      --c-invert-fg: #f5f5f7;
+      --c-invert-muted: rgba(245, 245, 247, 0.62);
 
       --glass-tint: rgba(30, 30, 32, 0.58);
       --glass-border: rgba(255, 255, 255, 0.12);
@@ -365,6 +377,9 @@
       border: 3px solid var(--c-background);
     }
     ::-webkit-scrollbar-thumb:hover { background: var(--bg-500); }
+    ::selection { background: rgba(0, 100, 214, 0.14); }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
   </style>
 </head>
 
@@ -433,107 +448,84 @@
       <div class="glow-orb glow-orb--3"></div>
     </div>
 
-    <!-- Hero -->
     <section class="relative z-[2] mx-auto max-w-6xl px-6">
-      <div class="reveal px-6 py-10 text-center md:py-14" style="--reveal-delay: 0.05s">
-        <h1 class="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">保持联系</h1>
-        <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">欢迎通过以下方式与我取得联系</p>
-        <div class="mt-8 inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-foreground shadow-t-xs">
-          <i class="fa-regular fa-paper-plane text-primary" aria-hidden="true"></i>
-          <span class="text-base font-medium">通常 1 个工作日内回复</span>
-        </div>
-      </div>
-    </section>
+      <div class="grid grid-cols-1 gap-14 md:grid-cols-[1.42fr_1fr] md:gap-12 lg:gap-20">
 
-    <!-- 联系方式 -->
-    <section class="relative z-[2] mx-auto mt-16 max-w-6xl px-6 md:mt-20">
-      <h2 class="reveal mb-6 text-2xl font-semibold tracking-tight text-foreground" style="--reveal-delay: 0.05s">联系方式</h2>
-
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-
-        <!-- 电子邮件 -->
-        <div class="reveal card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm" style="--reveal-delay: 0.05s">
-          <div class="flex items-start gap-4">
-            <div class="card-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
-              <i class="fa-regular fa-envelope text-lg" aria-hidden="true"></i>
+        <!-- 左：大标题 + 大邮箱 + 电话 / WhatsApp -->
+        <div>
+          <h1 class="reveal text-[clamp(3rem,7vw,5.5rem)] font-semibold leading-[1.05] text-foreground" style="--reveal-delay: 0.06s">保持联系</h1>
+          <!-- 大邮箱 -->
+          <div class="reveal mt-12" style="--reveal-delay: 0.18s">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Email</p>
+            <a href="mailto:ashxie.cnwork@outlook.com"
+               class="mt-3 inline-block break-all text-[1.6rem] font-medium leading-tight text-foreground underline decoration-border decoration-2 underline-offset-[10px] transition-colors hover:text-primary-ink md:text-[2.1rem]">ashxie.cnwork@outlook.com</a>
+            <div class="mt-7 flex flex-wrap items-center gap-4">
+              <button type="button" aria-label="复制邮箱地址"
+                      class="copy-btn inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                      data-text="ashxie.cnwork@outlook.com">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span>复制</span>
+              </button>
+              <span class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                <i class="fa-regular fa-clock text-[13px]" aria-hidden="true"></i>
+                通常会在 24 小时内回复工作邮件
+              </span>
             </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-semibold text-foreground">电子邮件</h3>
-              <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div class="truncate font-medium text-primary" title="ashxie.cnwork@outlook.com">ashxie.cnwork@outlook.com</div>
-                <button type="button" class="copy-btn inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-border bg-secondary px-3 py-1.5 text-sm text-muted-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground sm:self-center"
-                        data-text="ashxie.cnwork@outlook.com">
-                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                  <span>复制</span>
-                </button>
+          </div>
+
+          <!-- 电话 / WhatsApp -->
+          <div class="reveal mt-12 grid grid-cols-1 gap-x-12 sm:grid-cols-2" style="--reveal-delay: 0.24s">
+            <div class="flex items-start justify-between gap-4 border-t border-border py-4">
+              <div class="min-w-0">
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">电话</p>
+                <p class="mt-1 truncate text-lg font-medium text-foreground tabular" title="+8618613230053">+8618613230053</p>
+                <p class="mt-1 text-[13px] text-muted-foreground">工作日上午 10:00 - 下午 7:30 可接听电话</p>
               </div>
-              <p class="mt-2 text-sm text-muted-foreground">通常会在 24 小时内回复工作邮件</p>
+              <button type="button" aria-label="复制电话号码"
+                      class="copy-btn inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-2 text-sm font-medium text-muted-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                      data-text="18613230053">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span>复制</span>
+              </button>
+            </div>
+
+            <div class="flex items-start justify-between gap-4 border-t border-border py-4">
+              <div class="min-w-0">
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">WhatsApp</p>
+                <p class="mt-1 truncate text-lg font-medium text-foreground tabular" title="46193277">46193277</p>
+                <p class="mt-1 text-[13px] text-muted-foreground">若您通过 OfferToday 了解到我，可使用 WhatsApp 与我联系</p>
+              </div>
+              <button type="button" aria-label="复制 WhatsApp 号码"
+                      class="copy-btn inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-2 text-sm font-medium text-muted-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                      data-text="46193277">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span>复制</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- 电话 -->
-        <div class="reveal card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm" style="--reveal-delay: 0.12s">
-          <div class="flex items-start gap-4">
-            <div class="card-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
-              <i class="fa-solid fa-phone text-lg" aria-hidden="true"></i>
+        <!-- 右：微信二维码卡片 -->
+        <aside class="reveal flex flex-col" style="--reveal-delay: 0.2s">
+          <div class="flex flex-1 flex-col rounded-[28px] border border-border bg-card p-6 shadow-t-sm md:p-7">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">WeChat · 微信</p>
+            <div class="mt-4 flex flex-1 items-center justify-center rounded-2xl border border-border bg-white p-5">
+              <img src="assets/qr-wechat.png" alt="微信二维码（扫码添加微信）" class="h-44 w-44 md:h-48 md:w-48" width="192" height="192">
             </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-semibold text-foreground">电话</h3>
-              <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div class="truncate font-medium text-primary tabular" title="+8618613230053">+8618613230053</div>
-                <button type="button" class="copy-btn inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-border bg-secondary px-3 py-1.5 text-sm text-muted-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground sm:self-center"
-                        data-text="18613230053">
-                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                  <span>复制</span>
-                </button>
+            <div class="mt-5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="truncate text-lg font-medium text-foreground">cnwork_ash</p>
+                <p class="mt-1 text-[13px] leading-relaxed text-muted-foreground">扫码添加微信或点击复制微信号。</p>
               </div>
-              <p class="mt-2 text-sm text-muted-foreground">工作日上午 10:00 - 下午 7:30 可接听电话</p>
+              <button type="button" aria-label="复制微信号"
+                      class="copy-btn inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-2 text-sm font-medium text-muted-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                      data-text="cnwork_ash">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span>复制</span>
+              </button>
             </div>
           </div>
-        </div>
-
-        <!-- 微信 -->
-        <div class="reveal card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm" style="--reveal-delay: 0.19s">
-          <div class="flex items-start gap-4">
-            <div class="card-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
-              <i class="fa-brands fa-weixin text-lg" aria-hidden="true"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-semibold text-foreground">微信</h3>
-              <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div class="truncate font-medium text-primary" title="cnwork_ash">cnwork_ash</div>
-                <button type="button" class="copy-btn inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-border bg-secondary px-3 py-1.5 text-sm text-muted-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground sm:self-center"
-                        data-text="cnwork_ash">
-                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                  <span>复制</span>
-                </button>
-              </div>
-              <p class="mt-2 text-sm text-muted-foreground">可通过搜索微信号添加好友</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- WhatsApp -->
-        <div class="reveal card-lift rounded-2xl border border-border bg-card p-6 shadow-t-sm" style="--reveal-delay: 0.26s">
-          <div class="flex items-start gap-4">
-            <div class="card-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
-              <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-semibold text-foreground">WhatsApp</h3>
-              <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div class="truncate font-medium text-primary tabular" title="46193277">46193277</div>
-                <button type="button" class="copy-btn inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-border bg-secondary px-3 py-1.5 text-sm text-muted-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground sm:self-center"
-                        data-text="46193277">
-                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                  <span>复制</span>
-                </button>
-              </div>
-              <p class="mt-2 text-sm text-muted-foreground">若您通过 OfferToday 了解到我，可使用 WhatsApp 与我联系</p>
-            </div>
-          </div>
-        </div>
+        </aside>
 
       </div>
     </section>
