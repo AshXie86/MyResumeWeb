@@ -8,13 +8,24 @@ Ash 的个人简历网站，纯静态 HTML 实现，部署于 GitHub Pages。
 
 ```
 index.html        首页
-project.html      项目展示（轮播卡片形式，按时间从新到旧排序）
+project.html      项目展示（左侧索引 + 牌堆卡片，按时间从新到旧）
 experience.html   工作经历
 contact.html      联系方式
-assets/           静态资源（简历 PDF 等）
+assets/           静态资源（样式产物、本地字体/图标、图片、简历 PDF 等）
 ```
 
-技术栈：原生 HTML + Tailwind CSS（CDN）+ Font Awesome + 原生 JS。无构建步骤，深浅色双主题，移动端适配。
+技术栈：原生 HTML + **本地预编译 Tailwind CSS**（`assets/tailwind.css`）+ **本地 Font Awesome**（`assets/fontawesome/`）+ **系统字体优先 + Noto Sans SC 子集兜底**（`assets/fonts/`，系统字形覆盖时不会下载）+ 原生 JS。页面运行时不依赖任何外部 CDN；深浅色双主题，移动端适配。
+
+### 样式构建
+
+只有修改页面中的 Tailwind class 或设计令牌映射时才需要重新生成样式：
+
+```bash
+npm install        # 首次
+npm run build:css  # src: assets/tailwind.src.css → assets/tailwind.css
+```
+
+配置见 `tailwind.config.js`；`node_modules/` 不入库。直接改 HTML 内容/内联样式无需构建。
 
 ## 配套 Skill：site-release-workflow
 

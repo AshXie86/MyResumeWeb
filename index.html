@@ -6,53 +6,40 @@
   <title>谢民辉 - 个人主页</title>
   <meta name="description" content="谢民辉的个人主页 —— 电子商务本科 · 招聘与人才交付 · AI 工具实践">
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            background: 'var(--c-background)',
-            foreground: 'var(--c-foreground)',
-            card: 'var(--c-card)',
-            primary: 'var(--c-primary)',
-            'primary-foreground': 'var(--c-primary-foreground)',
-            'primary-ink': 'var(--c-primary-ink)',
-            'invert-bg': 'var(--c-invert-bg)',
-            'invert-fg': 'var(--c-invert-fg)',
-            'invert-muted': 'var(--c-invert-muted)',
-            secondary: 'var(--c-secondary)',
-            accent: 'var(--c-accent)',
-            muted: 'var(--c-muted)',
-            'muted-foreground': 'var(--c-muted-foreground)',
-            border: 'var(--c-border)',
-            success: 'var(--c-success)'
-          },
-          fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro SC"', '"PingFang SC"', '"Segoe UI"', '"Microsoft YaHei"', '"Helvetica Neue"', 'sans-serif'],
-            mono: ['"SF Mono"', '"JetBrains Mono"', 'ui-monospace', 'Consolas', 'monospace']
-          },
-          borderRadius: {
-            sm: '0.5rem',
-            md: '0.75rem',
-            lg: '1rem',
-            xl: '1.5rem'
-          },
-          boxShadow: {
-            't-2xs': 'var(--s-2xs)',
-            't-xs': 'var(--s-xs)',
-            't-sm': 'var(--s-sm)',
-            't-md': 'var(--s-md)',
-            't-lg': 'var(--s-lg)'
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- 本地静态样式：Tailwind 预编译产物（改样式后运行 npm run build:css） + Font Awesome 本地字体 -->
+  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/tailwind.css">
+
+  <!-- 图标与分享卡片 -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="alternate icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ashxie86.github.io/MyResumeWeb/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="谢民辉的个人主页">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="谢民辉 · 个人主页｜HR × AI × 电子商务">
+  <meta property="og:description" content="谢民辉的个人主页 —— 电子商务本科 · 招聘与人才交付 · AI 工具实践">
+  <meta property="og:url" content="https://ashxie86.github.io/MyResumeWeb/">
+  <meta property="og:image" content="https://ashxie86.github.io/MyResumeWeb/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="谢民辉 · HR × AI · 电子商务">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="谢民辉 · 个人主页｜HR × AI × 电子商务">
+  <meta name="twitter:description" content="谢民辉的个人主页 —— 电子商务本科 · 招聘与人才交付 · AI 工具实践">
+  <meta name="twitter:image" content="https://ashxie86.github.io/MyResumeWeb/assets/og-cover.png">
 
   <style>
+    /* 中文兜底 Webfont：Noto Sans SC 子集（系统字体缺字时才加载，OFL 授权） */
+    @font-face {
+      font-family: "Noto Sans SC Subset";
+      src: url("assets/fonts/noto-sans-sc-subset.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
     /* ============================================================
        设计令牌 · 双层架构
        primitive（原始色板）→ semantic（语义角色）
@@ -183,8 +170,8 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC",
-                   "Segoe UI", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC",
+                   "Microsoft YaHei", "Segoe UI", "Helvetica Neue", "Noto Sans SC Subset", sans-serif;
       background-color: var(--c-background);
       color: var(--c-foreground);
       -webkit-font-smoothing: antialiased;
@@ -198,15 +185,14 @@
        Liquid Glass 材质
        ------------------------------------------------------------
        Apple 的 Liquid Glass 是系统级渲染材质，Web 无官方 API 可调用。
-       用「backdrop-filter 模糊 + saturate 提饱和」叠加
-       「SVG feDisplacementMap 位移滤镜」模拟折射畸变。
+       用「backdrop-filter 模糊 + saturate 提饱和」模拟磨砂玻璃。
        浏览器不支持 backdrop-filter 时，@supports 自动降级为纯半透明。
        ============================================================ */
     .liquid-glass {
       position: relative;
       background-color: var(--glass-tint);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       isolation: isolate;
@@ -236,21 +222,6 @@
     }
     html.dark .liquid-glass::before { opacity: 0.5; }
 
-    /* 折射层：SVG 位移滤镜做边缘扭曲，模拟玻璃透镜 */
-    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-      .liquid-glass--refract::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        -webkit-backdrop-filter: url(#lg-displace) blur(2px);
-        backdrop-filter: url(#lg-displace) blur(2px);
-        pointer-events: none;
-        z-index: 0;
-        opacity: 0.9;
-      }
-    }
-
     /* 完全不支持 backdrop-filter 时的降级：纯半透明底 */
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       .liquid-glass {
@@ -271,7 +242,6 @@
       transition: transform 0.42s var(--ease-spring),
                   box-shadow 0.32s var(--ease-out-expo),
                   border-color 0.32s ease;
-      will-change: transform;
     }
     .card-lift:hover {
       transform: translateY(-6px);
@@ -288,25 +258,22 @@
     }
 
     /* ============================================================
-       滚动进场 v2：blur 消散 + 上移 + 分层延迟
+       滚动进场：上移 + 淡入 + 分层延迟（无 blur，减轻重绘开销）
        ============================================================ */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      filter: blur(10px);
-      transition: opacity 0.8s var(--ease-out-expo),
-                  transform 0.8s var(--ease-out-expo),
-                  filter 0.8s var(--ease-out-expo);
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease-out-expo),
+                  transform 0.55s var(--ease-out-expo);
       transition-delay: var(--reveal-delay, 0s);
     }
     .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
-      filter: blur(0);
     }
 
     /* ============================================================
-       Hero 氛围光晕：多层柔光缓慢呼吸漂移
+       Hero 氛围光晕：多层柔光（静态铺底）
        ============================================================ */
     .glow-field {
       position: absolute;
@@ -319,39 +286,22 @@
     .glow-orb {
       position: absolute;
       border-radius: 999px;
-      will-change: transform, opacity;
     }
     .glow-orb--1 {
       top: -6%; right: 6%;
       width: 34rem; height: 34rem;
       background: var(--glow-1);
-      animation: glow-drift-1 18s ease-in-out infinite;
     }
     .glow-orb--2 {
       bottom: 2%; left: 2%;
       width: 30rem; height: 30rem;
       background: var(--glow-2);
-      animation: glow-drift-2 22s ease-in-out infinite;
     }
     .glow-orb--3 {
       top: 34%; left: 42%;
       width: 22rem; height: 22rem;
       background: var(--glow-3);
-      animation: glow-drift-3 26s ease-in-out infinite;
     }
-    @keyframes glow-drift-1 {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
-      50%      { transform: translate3d(-3%, 4%, 0) scale(1.12); opacity: 1; }
-    }
-    @keyframes glow-drift-2 {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
-      50%      { transform: translate3d(4%, -3%, 0) scale(1.1); opacity: 1; }
-    }
-    @keyframes glow-drift-3 {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.7; }
-      50%      { transform: translate3d(-4%, -4%, 0) scale(1.16); opacity: 0.95; }
-    }
-
     /* 主按钮：悬停微升 + 弹性，按压回弹 */
     .btn-spring {
       transition: transform 0.34s var(--ease-spring),
@@ -396,9 +346,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
       .card-lift, .card-icon, #themeToggle, .btn-spring, #navShell { transition: none; }
-      .glow-orb { animation: none; }
     }
 
     /* 自定义滚动条 */
@@ -418,25 +367,12 @@
 
 <body class="min-h-screen flex flex-col font-sans antialiased">
 
-  <!-- Liquid Glass 折射滤镜定义（不可见，供 backdrop-filter 引用） -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="lg-displace" x="0%" y="0%" width="100%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.016" numOctaves="2"
-                      seed="7" result="noise"/>
-        <feGaussianBlur in="noise" stdDeviation="2" result="softNoise"/>
-        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="10"
-                           xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
-
   <!-- ============================================================
        顶部悬浮胶囊导航（主题按钮已集成在内）
        ============================================================ -->
   <nav data-dom-id="nav-bar"
        class="fixed top-0 left-0 right-0 z-50 mx-auto mt-4 max-w-6xl px-4">
-    <div id="navShell" class="liquid-glass liquid-glass--refract pill-glass flex items-center justify-between gap-3 px-4 py-2.5 md:px-6 md:py-3">
+    <div id="navShell" class="liquid-glass pill-glass flex items-center justify-between gap-3 px-4 py-2.5 md:px-6 md:py-3">
 
       <a href="index.html" data-dom-id="nav-logo"
          class="relative z-[2] flex shrink-0 items-center gap-2 font-semibold text-foreground">
@@ -503,7 +439,7 @@
             </p>
 
             <p class="reveal mx-auto mt-4 max-w-xl text-base leading-[1.85] text-muted-foreground md:mx-0 md:text-[17px]" style="--reveal-delay: 0.32s">
-              西南石油大学电子商务专业 2027 届本科生。在京东集团 CHO 体系完成华东、华南区域人才招聘的全流程交付，日均触达 170+ 候选人；也把招聘方法论沉淀成开源的 Agent Skill——习惯用数据衡量结果，用工具压缩重复劳动。
+              西南石油大学电子商务专业本科生。在京东集团 CHO 体系完成华东、华南区域人才招聘的全流程交付，日均触达 170+ 候选人；也把招聘方法论沉淀成开源的 Agent Skill——习惯用数据衡量结果，用工具压缩重复劳动。
             </p>
 
             <div class="reveal mt-9 flex flex-wrap items-center justify-center gap-3 md:justify-start" style="--reveal-delay: 0.4s">
@@ -531,10 +467,6 @@
               <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-[32px] bg-secondary md:translate-x-4 md:translate-y-4" aria-hidden="true"></div>
               <img src="个人图片.jpg" alt="谢民辉个人照片"
                    class="relative h-52 w-52 rounded-[32px] border border-border object-cover shadow-t-lg md:h-72 md:w-72">
-              <div class="liquid-glass absolute -bottom-4 -left-4 hidden items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-foreground md:inline-flex">
-                <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
-                2027 届 · 电子商务本科
-              </div>
             </div>
           </figure>
         </div>
@@ -772,7 +704,7 @@
         syncIcon();
       });
 
-      /* ---------- 滚动进场（blur 消散 + 分层延迟） ---------- */
+      /* ---------- 滚动进场（上移淡入 + 分层延迟） ---------- */
       var reveals = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         var observer = new IntersectionObserver(function (entries) {
