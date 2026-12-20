@@ -2,7 +2,7 @@
 /* 与原先 CDN 版 tailwind.config 保持一致；字体族新增本地中文子集字体。
    修改页面样式后运行 `npm run build:css` 重新生成 assets/tailwind.css。 */
 module.exports = {
-  content: ['./index.html', './project.html', './experience.html', './contact.html'],
+  content: ['./index.html', './project.html', './experience.html', './contact.html', './bhm.html'],
   darkMode: 'class',
   theme: {
     extend: {

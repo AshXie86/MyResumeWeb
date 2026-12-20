@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人机之间 BH&amp;M｜谢民辉</title>
+  <meta name="description" content="人机之间 BH&amp;M —— 理解技术，观察变化。关注 AI 如何改变软件与产品、商业与组织，以及个体的工作与生活。">
+
+  <!-- 本地静态样式：Tailwind 预编译产物（改样式后运行 npm run build:css） + Font Awesome 本地字体 -->
+  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/tailwind.css">
+
+  <!-- 图标与分享卡片 -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="alternate icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ashxie86.github.io/MyResumeWeb/bhm.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="谢民辉的个人主页">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="人机之间 BH&amp;M｜理解技术，观察变化">
+  <meta property="og:description" content="人、Agent、知识库三位一体的内容生产系统。人机之间 —— 关注 AI 如何改变软件与产品、商业与组织，以及个体的工作与生活。">
+  <meta property="og:url" content="https://ashxie86.github.io/MyResumeWeb/bhm.html">
+  <meta property="og:image" content="https://ashxie86.github.io/MyResumeWeb/assets/bhm/og-bhm.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="人机之间 BH&amp;M —— 理解技术，观察变化">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="人机之间 BH&amp;M｜理解技术，观察变化">
+  <meta name="twitter:description" content="人、Agent、知识库三位一体的内容生产系统。">
+  <meta name="twitter:image" content="https://ashxie86.github.io/MyResumeWeb/assets/bhm/og-bhm.png">
+
+  <style>
+    /* 中文兜底 Webfont：Noto Sans SC 子集（系统字体缺字时才加载，OFL 授权） */
+    @font-face {
+      font-family: "Noto Sans SC Subset";
+      src: url("assets/fonts/noto-sans-sc-subset.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    /* ============================================================
+       设计令牌 · 沿用站点双层语义架构（--c-* 角色不变）
+       色值替换为《人机之间》品牌四色：
+       深空蓝黑 #111820 · 科技蓝 #4779A8 · 雾白 #F2F4F5 · 石墨灰 #68737D
+       ============================================================ */
+    :root {
+      /* --- Semantic: 浅色模式 --- */
+      --c-background: #ffffff;
+      --c-foreground: #111820;          /* 深空蓝黑 */
+      --c-card: #ffffff;
+      --c-primary: #4779a8;             /* 科技蓝（签名色） */
+      --c-primary-ink: #36648f;         /* 文字用蓝（白底 5.9:1） */
+      --c-primary-foreground: #ffffff;
+      --c-secondary: #f2f4f5;           /* 雾白 */
+      --c-accent: #f3f6f8;
+      --c-muted: #f2f4f5;
+      --c-muted-foreground: #68737d;    /* 石墨灰 */
+      --c-border: #e2e7eb;
+      --c-success: #34c759;
+      --c-invert-bg: #111820;           /* 深空蓝黑反色卡 */
+      --c-invert-fg: #f2f4f5;
+      --c-invert-muted: rgba(242, 244, 245, 0.66);
+      --c-on-invert-accent: #8fb9dc;
+
+      /* --- 语义高亮（Bad Case 浅红底 / 终稿标记蓝） --- */
+      --hl-bad-bg: #fae6e3;
+      --hl-bad-ink: #93342c;
+      --hl-bad-line: #f0cfc9;
+      --hl-before-bg: #fdf8f7;
+
+      /* --- 玻璃材质参数（沿用站点） --- */
+      --glass-tint: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-edge: rgba(0, 0, 0, 0.06);
+      --glass-shadow: 0 6px 24px -8px rgba(0, 0, 0, 0.12), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+
+      /* --- 阴影（沿用站点） --- */
+      --s-2xs: 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+      --s-xs:  0 1px 2px 0 rgba(0, 0, 0, 0.04);
+      --s-sm:  0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 3px -1px rgba(0, 0, 0, 0.05);
+      --s-md:  0 4px 8px -2px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --s-lg:  0 8px 24px -8px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.05);
+      --s-hover: 0 16px 36px -14px rgba(0, 0, 0, 0.16), 0 4px 12px -4px rgba(0, 0, 0, 0.07);
+
+      /* --- 缓动曲线（沿用站点） --- */
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring:   cubic-bezier(0.2, 1.42, 0.34, 1);
+
+      /* --- 氛围光晕：科技蓝极淡铺底 --- */
+      --glow-1: radial-gradient(closest-side, rgba(71, 121, 168, 0.14), rgba(71, 121, 168, 0) 100%);
+      --glow-2: radial-gradient(closest-side, rgba(71, 121, 168, 0.09), rgba(71, 121, 168, 0) 100%);
+      --glow-3: radial-gradient(closest-side, rgba(108, 156, 199, 0.11), rgba(108, 156, 199, 0) 100%);
+
+      color-scheme: light;
+    }
+
+    html.dark {
+      --c-background: #0b0f14;          /* 封面暗底 */
+      --c-foreground: #f2f4f5;          /* 雾白 */
+      --c-card: #111820;                /* 深空蓝黑 */
+      --c-primary: #6c9cc7;             /* 封面高光蓝 */
+      --c-primary-ink: #8fb9dc;         /* 深底文字蓝 */
+      --c-primary-foreground: #08121a;
+      --c-secondary: #111820;
+      --c-accent: #18232e;
+      --c-muted: #111820;
+      --c-muted-foreground: #9aa5ad;
+      --c-border: #25313d;
+      --c-success: #30d158;
+      --c-invert-bg: #1a2634;
+      --c-invert-fg: #f2f4f5;
+      --c-invert-muted: rgba(242, 244, 245, 0.64);
+      --c-on-invert-accent: #8fb9dc;
+
+      --hl-bad-bg: rgba(255, 105, 97, 0.18);
+      --hl-bad-ink: #ffb4ae;
+      --hl-bad-line: rgba(255, 105, 97, 0.34);
+      --hl-before-bg: #141c25;
+
+      --glass-tint: rgba(17, 24, 32, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --glass-edge: rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.65), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+
+      --s-2xs: 0 1px 2px -1px rgba(0, 0, 0, 0.30);
+      --s-xs:  0 1px 2px 0 rgba(0, 0, 0, 0.30);
+      --s-sm:  0 1px 2px 0 rgba(0, 0, 0, 0.36), 0 1px 3px -1px rgba(0, 0, 0, 0.36);
+      --s-md:  0 4px 8px -2px rgba(0, 0, 0, 0.44), 0 2px 4px -2px rgba(0, 0, 0, 0.36);
+      --s-lg:  0 8px 24px -8px rgba(0, 0, 0, 0.50), 0 4px 8px -4px rgba(0, 0, 0, 0.40);
+      --s-hover: 0 18px 40px -16px rgba(0, 0, 0, 0.62), 0 4px 14px -4px rgba(0, 0, 0, 0.45);
+
+      --glow-1: radial-gradient(closest-side, rgba(71, 121, 168, 0.30), rgba(71, 121, 168, 0) 100%);
+      --glow-2: radial-gradient(closest-side, rgba(108, 156, 199, 0.16), rgba(108, 156, 199, 0) 100%);
+      --glow-3: radial-gradient(closest-side, rgba(143, 185, 220, 0.13), rgba(143, 185, 220, 0) 100%);
+
+      color-scheme: dark;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC",
+                   "Microsoft YaHei", "Segoe UI", "Helvetica Neue", "Noto Sans SC Subset", sans-serif;
+      background-color: var(--c-background);
+      color: var(--c-foreground);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ============================================================
+       站点通用外壳：Liquid Glass / 滚动进场 / 氛围光晕 / 按钮
+       （与其余四页同源）
+       ============================================================ */
+    .liquid-glass {
+      position: relative;
+      background-color: var(--glass-tint);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      isolation: isolate;
+    }
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 255, 0.16) 28%,
+        rgba(255, 255, 255, 0) 55%,
+        rgba(255, 255, 255, 0.28) 100%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.85;
+    }
+    html.dark .liquid-glass::before { opacity: 0.5; }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .liquid-glass { background-color: var(--c-card); opacity: 0.97; }
+    }
+    .pill-glass { border-radius: 999px; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease-out-expo),
+                  transform 0.55s var(--ease-out-expo);
+      transition-delay: var(--reveal-delay, 0s);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .glow-field {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 100%;
+      pointer-events: none;
+      z-index: -10;
+      overflow: hidden;
+    }
+    .glow-orb { position: absolute; border-radius: 999px; }
+    .glow-orb--1 { top: -6%; right: 6%; width: 34rem; height: 34rem; background: var(--glow-1); }
+    .glow-orb--2 { bottom: 2%; left: 2%; width: 30rem; height: 30rem; background: var(--glow-2); }
+    .glow-orb--3 { top: 34%; left: 42%; width: 22rem; height: 22rem; background: var(--glow-3); }
+
+    .btn-spring {
+      transition: transform 0.34s var(--ease-spring),
+                  box-shadow 0.28s var(--ease-out-expo),
+                  border-color 0.24s ease,
+                  background-color 0.24s ease,
+                  color 0.24s ease,
+                  filter 0.24s ease;
+    }
+    .btn-spring:hover { transform: translateY(-2px); }
+    .btn-spring:active { transform: translateY(0) scale(0.97); }
+
+    #themeToggle {
+      transition: transform 0.34s var(--ease-spring),
+                  background-color 0.3s ease, color 0.3s ease;
+    }
+    #themeToggle:hover { transform: scale(1.08); }
+    #themeToggle:active { transform: scale(0.94); }
+
+    #navShell {
+      transition: transform 0.42s var(--ease-out-expo),
+                  box-shadow 0.42s var(--ease-out-expo),
+                  background-color 0.42s ease,
+                  border-color 0.42s ease;
+    }
+    body.is-scrolled #navShell {
+      transform: scale(0.985);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.18), 0 3px 10px -3px rgba(0, 0, 0, 0.08);
+    }
+    html.dark body.is-scrolled #navShell {
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.72), 0 3px 10px -3px rgba(0, 0, 0, 0.5);
+    }
+
+    a:focus-visible,
+    button:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--c-border);
+      border-radius: 999px;
+      border: 3px solid var(--c-background);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--c-muted-foreground); }
+    ::selection { background: rgba(71, 121, 168, 0.22); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      #themeToggle, .btn-spring, #navShell { transition: none; }
+    }
+
+    /* ============================================================
+       本页专用组件（全部读取上面的 --c-* 站点令牌，不另建色板）
+       ============================================================ */
+
+    /* ---------- 正文小标 ---------- */
+    .bhm-underline {
+      border-bottom: 2px solid var(--c-primary);
+      padding-bottom: 0.08em;
+      white-space: nowrap;
+    }
+    /* ---------- 系统图（三层泳道 · diagram-design 版式） ---------- */
+    .os-figure, .tl-figure {
+      --dg-paper: var(--c-card);
+      --dg-ink: var(--c-foreground);
+      --dg-muted: var(--c-muted-foreground);
+      --dg-rule: var(--c-border);
+      --dg-rule-strong: color-mix(in srgb, var(--c-foreground) 22%, transparent);
+      --dg-accent: var(--c-primary);
+      --dg-accent-tint: color-mix(in srgb, var(--c-primary) 10%, var(--c-card));
+      --dg-node: #ffffff;
+      --dg-store: color-mix(in srgb, var(--c-foreground) 5%, var(--c-card));
+      --dg-muted-tint: color-mix(in srgb, var(--c-muted-foreground) 15%, transparent);
+      --dg-grid: color-mix(in srgb, var(--c-foreground) 8%, transparent);
+      --dg-axis: color-mix(in srgb, var(--c-foreground) 25%, transparent);
+    }
+    html.dark .os-figure, html.dark .tl-figure {
+      --dg-node: #18222c;
+      --dg-accent-tint: color-mix(in srgb, var(--c-primary) 14%, var(--c-card));
+    }
+    .os-svg { display: block; width: 100%; height: auto; }
+    .os-figure .dg-mono,     .tl-figure .dg-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+    .os-figure .dg-sans,     .tl-figure .dg-sans { font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", "Helvetica Neue", "Noto Sans SC Subset", sans-serif; }
+    .os-figure .dg-eyebrow,     .tl-figure .dg-eyebrow { font-size: 9px; font-weight: 500; letter-spacing: 0.14em; }
+    .os-figure .dg-lane-cn,     .tl-figure .dg-lane-cn { font-size: 12.5px; font-weight: 500; }
+    .os-figure .dg-node-name,     .tl-figure .dg-node-name { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+    .os-figure .dg-node-sub,     .tl-figure .dg-node-sub { font-size: 12px; font-weight: 400; }
+    .os-figure .dg-anno,     .tl-figure .dg-anno { font-size: 12px; font-weight: 500; }
+    .os-figure .dg-store-name,     .tl-figure .dg-store-name { font-size: 15.5px; font-weight: 600; }
+    .os-figure .dg-store-sub,     .tl-figure .dg-store-sub { font-size: 12.5px; font-weight: 400; }
+    .os-figure .dg-legend,     .tl-figure .dg-legend { font-size: 12px; font-weight: 500; }
+
+    /* ---------- 耗时对比 · 水平条形 / 移动端柱状（diagram-design 版式） ---------- */
+    .tl-svg { display: block; width: 100%; height: auto; }
+    .tl-figure .tg-tick { font-size: 11px; font-weight: 400; }
+    .tl-figure .tg-axis-title { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; }
+    .tl-figure .tg-row-ver { font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; }
+    .tl-figure .tg-row-name { font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em; }
+    .tl-figure .tg-val { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+    .tl-figure .tg-unit { font-size: 11px; font-weight: 500; }
+    .tl-figure .tg-drop { font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em; }
+    .tl-figure .tg-drop-name { font-size: 12.5px; font-weight: 600; }
+    .tl-figure .tg-drop-text { font-size: 12.5px; font-weight: 400; }
+    .tl-figure .tg-m-total { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .tl-figure .tg-m-cat { font-size: 12px; font-weight: 600; }
+
+    /* ---------- 系统图 · 移动端纵向堆叠（<1024px） ---------- */
+    .os-mobile { color: var(--dg-ink); }
+    .osm { max-width: 34rem; margin-inline: auto; }
+    .osm-lane { border-top: 1px solid var(--dg-rule); padding-top: 1rem; margin-top: 1rem; }
+    .osm-lane:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+    .osm-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; margin-bottom: 0.7rem; color: var(--dg-muted); }
+    .osm-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .osm-node { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.12rem; min-height: 4rem; padding: 0.6rem 0.5rem; border-radius: 6px; text-align: center; }
+    .osm-node--focal { background: var(--dg-accent-tint); border: 1.2px solid var(--dg-accent); }
+    .osm-node-name { font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: 0.01em; }
+    .osm-node-sub { font-size: 11.5px; line-height: 1.5; color: var(--dg-muted); }
+    .osm-node--focal .osm-node-sub { color: var(--dg-ink); opacity: 0.72; }
+    .osm-flows { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0.9rem; margin-top: 0.65rem; font-size: 11.5px; line-height: 1.5; color: var(--dg-muted); }
+    .osm-agent { display: flex; align-items: center; gap: 0.65rem; padding: 0.6rem 0.75rem; border: 1px solid var(--dg-ink); border-radius: 6px; background: var(--dg-node); }
+    .osm-logo { width: 22px; height: 22px; flex: none; color: var(--dg-ink); }
+    .osm-logo-img { display: block; width: 22px; height: 22px; flex: none; border-radius: 5px; }
+    .osm-agent-name { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .osm-agent-role { display: block; font-size: 12px; line-height: 1.45; color: var(--dg-muted); }
+    .osm-down { display: flex; align-items: center; justify-content: center; height: 1.5rem; color: var(--dg-muted); }
+    .osm-reflow { display: flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.55rem 0 0.1rem; color: var(--dg-muted); font-size: 12px; line-height: 1.5; }
+    .osm-reflow .dg-mono { font-size: 11.5px; }
+    .osm-store { padding: 0.85rem 1rem 0.9rem; border-radius: 6px; border: 1px solid var(--dg-muted); background: var(--dg-store); }
+    .osm-store-head { display: flex; align-items: center; gap: 0.7rem; }
+    .osm-store-name { font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+    .osm-store-sub { margin-top: 0.15rem; font-size: 12.5px; line-height: 1.55; color: var(--dg-muted); }
+    .osm-store-note { margin-top: 0.55rem; padding-top: 0.5rem; border-top: 1px solid var(--dg-rule); font-size: 12px; line-height: 1.5; color: var(--dg-muted); }
+
+    /* ---------- Before / After（diagram-design 版式） ---------- */
+    .ba1 { --ba-rule: var(--c-border); --ba-ink: var(--c-foreground); --ba-muted: var(--c-muted-foreground); --ba-accent: var(--c-primary); --ba-accent-ink: var(--c-primary-ink); --ba-bad-bg: var(--hl-bad-bg); --ba-bad-ink: var(--hl-bad-ink); margin-top: 1.6rem; }
+    .ba1-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .ba1-col { min-width: 0; }
+    .ba1-before { padding-bottom: 2rem; }
+    .ba1-after { padding-top: 2rem; border-top: 1px solid var(--ba-rule); }
+    @media (min-width: 1024px) {
+      .ba1-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .ba1-before { padding-bottom: 0; padding-right: 2.75rem; }
+      .ba1-after { padding-top: 0; padding-left: 2.75rem; border-top: 0; border-left: 1px solid var(--ba-rule); }
+    }
+    .ba1-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .7rem; border-bottom: 1px solid var(--ba-rule); }
+    .ba1-head-l { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .7rem; }
+    .ba1-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+    .ba1-tag--b { color: var(--ba-bad-ink); }
+    .ba1-tag--a { color: var(--ba-accent-ink); }
+    .ba1-sub { font-size: 12px; line-height: 1.6; color: var(--ba-muted); }
+    .ba1-count { flex: none; white-space: nowrap; font-size: 11.5px; color: var(--ba-muted); }
+    .ba1-count b { font-size: 14px; font-weight: 600; margin-left: .15rem; font-variant-numeric: tabular-nums; }
+    .ba1-count--b b { color: var(--ba-bad-ink); }
+    .ba1-count--a b { color: var(--ba-accent-ink); }
+    .ba1-list { list-style: none; margin: 0; padding: 0; }
+    .ba1-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .25rem; padding: .95rem 0; }
+    .ba1-row + .ba1-row { border-top: 1px solid var(--ba-rule); }
+    .ba1-no { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 500; letter-spacing: .06em; color: var(--ba-bad-ink); opacity: .72; padding-top: .38rem; }
+    .ba1-q, .ba1-p { margin: 0; font-size: 15px; line-height: 1.92; color: var(--ba-ink); text-wrap: pretty; }
+    .ba1-p { padding-top: .95rem; line-height: 1.95; }
+    .ba1-bad { background: var(--ba-bad-bg); color: var(--ba-bad-ink); font-weight: 600; padding: .06em .28em; border-radius: 4px; white-space: nowrap; }
+    .ba1-keep { background: color-mix(in srgb, var(--ba-accent) 13%, transparent); color: inherit; font-weight: 600; padding: .05em .16em; border-bottom: 2px solid var(--ba-accent); border-radius: 3px 3px 0 0; white-space: nowrap; }
+    .ba1-nb { white-space: nowrap; }
+    .ba1-chain { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .85rem; margin-top: 1.15rem; padding-top: 1.05rem; border-top: 1px solid var(--ba-rule); }
+    .ba1-stat { display: inline-flex; align-items: baseline; gap: .38rem; font-size: 12px; line-height: 1; color: var(--ba-muted); white-space: nowrap; }
+    .ba1-stat b { font-size: 22px; line-height: 1; font-weight: 600; letter-spacing: -0.01em; color: var(--ba-accent-ink); font-variant-numeric: tabular-nums; }
+    .ba1-arrow { color: var(--ba-muted); font-size: 13px; }
+    .ba1-step { display: inline-flex; align-items: baseline; gap: .45rem; white-space: nowrap; }
+    .ba1-gov { display: grid; gap: .8rem 2rem; margin-top: 2.25rem; padding-top: 1.15rem; border-top: 1px solid var(--ba-rule); }
+    @media (min-width: 768px) {
+      .ba1-gov { grid-template-columns: auto minmax(0, 1fr); }
+      .ba1-gov-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .ba1-gov-label { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 600; letter-spacing: .16em; color: var(--ba-accent-ink); padding-top: .1rem; white-space: nowrap; }
+    .ba1-gov-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem 1.75rem; font-size: 13px; line-height: 1.75; color: var(--ba-ink); }
+    .ba1-gov-no { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 500; color: var(--ba-muted); margin-right: .4rem; letter-spacing: .04em; }
+    .ba1-src { margin: 1rem 0 0; font-size: 12px; color: var(--ba-muted); }
+
+  </style>
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- ============================================================
+       顶部悬浮胶囊导航（主题按钮已集成在内）
+       ============================================================ -->
+  <nav data-dom-id="nav-bar"
+       class="fixed top-0 left-0 right-0 z-50 mx-auto mt-4 max-w-6xl px-4">
+    <div id="navShell" class="liquid-glass pill-glass flex items-center justify-between gap-3 px-4 py-2.5 md:px-6 md:py-3">
+
+      <a href="index.html" data-dom-id="nav-logo"
+         class="relative z-[2] flex shrink-0 items-center gap-2 font-semibold text-foreground">
+        <i class="fa-solid fa-code text-primary" aria-hidden="true"></i>
+        <span class="hidden sm:inline">谢民辉</span>
+      </a>
+
+      <div class="relative z-[2] flex items-center gap-0.5 md:gap-1.5">
+        <a href="index.html" data-dom-id="nav-index"
+           class="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+          <i class="fa-solid fa-house text-[13px]" aria-hidden="true"></i>
+          <span class="hidden md:inline">首页</span>
+        </a>
+        <a href="project.html" data-dom-id="nav-project"
+           class="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+          <i class="fa-solid fa-folder-open text-[13px]" aria-hidden="true"></i>
+          <span class="hidden md:inline">项目详情</span>
+        </a>
+        <a href="experience.html" data-dom-id="nav-experience"
+           class="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+          <i class="fa-solid fa-briefcase text-[13px]" aria-hidden="true"></i>
+          <span class="hidden md:inline">工作经历</span>
+        </a>
+        <a href="bhm.html" data-dom-id="nav-bhm" aria-current="page"
+           class="flex items-center gap-1.5 rounded-full bg-accent px-3 py-2 text-sm font-medium text-foreground transition-colors">
+          <span class="flex h-[18px] w-[18px] items-center justify-center rounded-[4px] bg-white p-[2px] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]" aria-hidden="true">
+            <img src="assets/bhm/bhm-mark.svg" alt="" width="14" height="11" class="h-full w-full object-contain">
+          </span>
+          <span class="hidden md:inline">人机之间</span>
+        </a>
+        <a href="contact.html" data-dom-id="nav-contact"
+           class="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+          <i class="fa-solid fa-envelope text-[13px]" aria-hidden="true"></i>
+          <span class="hidden md:inline">联系方式</span>
+        </a>
+      </div>
+
+      <!-- 主题切换按钮（集成在悬浮栏内） -->
+      <button id="themeToggle" type="button" aria-label="切换深色模式" title="切换深色模式"
+              class="relative z-[2] flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border/70 bg-background/70 text-muted-foreground">
+        <i class="fa-solid fa-moon text-sm" data-icon="moon" aria-hidden="true"></i>
+        <i class="fa-solid fa-sun hidden text-sm" data-icon="sun" aria-hidden="true"></i>
+      </button>
+
+    </div>
+  </nav>
+
+  <main class="relative flex-1">
+
+    <!-- ============================================================
+         Hero · 左文右标（沿用站点首页 Hero 版式：左文 + 右像，替换为品牌标）
+         ============================================================ -->
+    <section class="relative overflow-hidden pt-32 pb-14 md:pt-40 md:pb-20" aria-labelledby="bhm-title">
+      <div class="glow-field" aria-hidden="true">
+        <div class="glow-orb glow-orb--1"></div>
+        <div class="glow-orb glow-orb--2"></div>
+        <div class="glow-orb glow-orb--3"></div>
+      </div>
+
+      <div class="relative z-[2] mx-auto w-full max-w-6xl px-6">
+        <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-[1.42fr_1fr] md:gap-10">
+          <div class="text-center md:text-left">
+            <h1 id="bhm-title" class="reveal text-foreground" style="--reveal-delay: 0.08s">
+              <span class="block text-[clamp(1.4rem,3.2vw,2.25rem)] font-semibold leading-tight" lang="en">Introducing BH&amp;M</span>
+              <span class="mt-2 block text-[clamp(1.4rem,3.2vw,2.25rem)] font-semibold leading-tight" lang="zh-CN">向您介绍：</span>
+              <span class="mt-1 block text-[clamp(1.7rem,4.2vw,3rem)] font-semibold leading-[1.2]" lang="zh-CN">人机之间 BH&amp;M</span>
+            </h1>
+
+            <p class="reveal mx-auto mt-5 max-w-xl text-base leading-[1.9] text-muted-foreground md:mx-0 md:text-[17px]" style="--reveal-delay: 0.16s">
+              在技术与人类之间，观察正在发生的变化。
+            </p>
+
+            <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-3 md:justify-start" style="--reveal-delay: 0.22s">
+              <a href="#why" class="btn-spring inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:brightness-95">
+                为什么做
+                <i class="fa-solid fa-arrow-down text-[11px]" aria-hidden="true"></i>
+              </a>
+              <a href="#os" class="btn-spring inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground hover:bg-accent">
+                Editorial OS
+                <i class="fa-solid fa-arrow-down text-[11px]" aria-hidden="true"></i>
+              </a>
+              <a href="#contents" class="btn-spring inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground hover:bg-accent">
+                我们的内容
+                <i class="fa-solid fa-arrow-down text-[11px]" aria-hidden="true"></i>
+              </a>
+              <a href="#follow" class="btn-spring inline-flex items-center gap-1.5 rounded-full px-3 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground">
+                关注我们
+                <i class="fa-solid fa-arrow-right -rotate-45 text-[11px]" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <figure class="reveal order-first flex justify-center md:order-last md:justify-end" style="--reveal-delay: 0.08s">
+            <div class="relative">
+              <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-[32px] bg-secondary md:translate-x-4 md:translate-y-4" aria-hidden="true"></div>
+              <div class="relative flex h-44 w-44 items-center justify-center rounded-[32px] border border-border bg-white p-6 shadow-t-lg md:h-64 md:w-64 md:p-9">
+                <img src="assets/bhm/bhm-mark.svg" width="670" height="518"
+                     alt="人机之间 BH&amp;M 标志：門字轮廓中嵌入 &amp; 符号" class="h-full w-full object-contain">
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         01 · Why BH&M？
+         ============================================================ -->
+    <section id="why" class="relative z-[2] pb-16 md:pb-20" aria-labelledby="why-title">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 id="why-title" class="text-2xl font-semibold leading-snug text-foreground md:text-3xl">
+          <span class="block text-[0.78em] font-semibold" lang="en">Why BH&amp;M?</span>
+          <span class="mt-1 block">为什么要做人机之间？</span>
+        </h2>
+
+        <div class="mt-6 space-y-5 text-justify text-[16px] leading-[1.9] text-muted-foreground md:text-[17px]">
+          <p>这两年，AI 的进展几乎都写在论文、博客和产品更新日志里。RLHF、SFT、上下文窗口、Agent、RAG……这些词决定了技术能做什么、产品会变成什么，却大多只在少数人之间流通。传到大众耳朵里的，往往只剩下：“AI 又升级了”“某个岗位要消失了”……至于它为什么发生、怎么发生、会怎样进入普通人的工作与生活，却很少有人愿意用通俗的话讲清楚。</p>
+
+          <p>人机之间想做的，就是补上这一段。</p>
+
+          <p>我们站在技术与人的交界处，关注 AI 如何改变软件与产品，如何重塑公司与商业模式，又如何渗入个体的工作、生活与社会关系。</p>
+
+          <p class="!mt-8 pt-1 text-xl font-semibold leading-relaxed text-foreground [text-wrap:balance] md:text-2xl">和我们一起，观察世界的<span class="bhm-underline">下一种可能</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 · BH&M Editorial OS
+         ============================================================ -->
+    <section id="os" class="relative z-[2] pb-16 md:pb-20" aria-labelledby="os-title">
+      <div class="mx-auto max-w-6xl px-6">
+
+        <header class="reveal mb-8 md:mb-10">
+          <h2 id="os-title" class="text-foreground">
+            <span class="block text-[clamp(1.5rem,3.4vw,2.5rem)] font-semibold leading-tight" lang="en"><span class="font-mono text-primary-ink">01</span> BH&amp;M Editorial OS</span>
+            <span class="mt-2 block text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.15]">人机之间内容生产系统</span>
+          </h2>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            人、Agent、知识库三位一体的内容生产系统
+          </p>
+        </header>
+
+        <div class="space-y-5">
+
+          <!-- 2.1 系统图 -->
+          <article class="reveal rounded-[28px] border border-border bg-card p-6 shadow-t-sm md:p-9">
+            <div class="flex flex-col gap-3 border-b border-border pb-6 md:flex-row md:items-end md:justify-between md:gap-8">
+              <div>
+                <h3 class="text-xl font-semibold text-foreground md:text-2xl">我们的文章如何生产？</h3>
+              </div>
+              <p class="text-sm leading-relaxed text-muted-foreground md:text-right">人做决策，Agent 做执行，Notion 做记忆。</p>
+            </div>
+
+            <figure class="os-figure mt-6 hidden lg:block">
+<svg class="os-svg" viewBox="0 0 960 576" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="os-swim-title os-swim-desc">
+  <title id="os-swim-title">BH&amp;M Editorial OS 三层泳道图</title>
+  <desc id="os-swim-desc">上层人只做两个决定：选题决策交给 ChatGPT 写保文风初稿，WorkBuddy 排版成稿后由人扫码发布；中层 ChatGPT、Gemini、WorkBuddy 依次完成初稿、终稿与找图排版；底层 Notion 共享记忆库作为单一事实源与三个 Agent 双向读写，WorkBuddy 另以虚线回流 STYLE_GUIDE.md 学习笔记。</desc>
+  <defs>
+    <marker id="os-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto-start-reverse">
+      <polygon points="0 0, 8 3, 0 6" fill="var(--dg-muted)"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--dg-paper)"/>
+  <line x1="16" y1="40" x2="944" y2="40" stroke="var(--dg-rule-strong)" stroke-width="1"/>
+  <line x1="16" y1="156" x2="944" y2="156" stroke="var(--dg-rule)" stroke-width="1"/>
+  <line x1="16" y1="344" x2="944" y2="344" stroke="var(--dg-rule)" stroke-width="1"/>
+  <line x1="16" y1="512" x2="944" y2="512" stroke="var(--dg-rule-strong)" stroke-width="1"/>
+  <line x1="152" y1="40" x2="152" y2="512" stroke="var(--dg-rule)" stroke-width="1"/>
+  <text class="dg-mono dg-eyebrow" x="24" y="92" fill="var(--dg-muted)">HUMAN-IN-THE-LOOP</text>
+  <text class="dg-sans dg-lane-cn" x="24" y="114" fill="var(--dg-muted)">上层</text>
+  <text class="dg-mono dg-eyebrow" x="24" y="244" fill="var(--dg-muted)">MULTI-AGENT</text>
+  <text class="dg-sans dg-lane-cn" x="24" y="266" fill="var(--dg-muted)">中层 · 执行链</text>
+  <text class="dg-mono dg-eyebrow" x="24" y="424" fill="var(--dg-muted)">SOURCE OF TRUTH</text>
+  <text class="dg-sans dg-lane-cn" x="24" y="446" fill="var(--dg-muted)">底层 · 单一事实源</text>
+  <g fill="none" stroke="var(--dg-muted)" stroke-width="1.2">
+    <line x1="272" y1="136" x2="272" y2="208" marker-end="url(#os-arrow)"/>
+    <line x1="848" y1="208" x2="848" y2="136" marker-end="url(#os-arrow)"/>
+    <line x1="368" y1="240" x2="464" y2="240" marker-end="url(#os-arrow)"/>
+    <line x1="656" y1="240" x2="752" y2="240" marker-end="url(#os-arrow)"/>
+    <line x1="272" y1="272" x2="272" y2="404" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)"/>
+    <line x1="560" y1="272" x2="560" y2="404" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)"/>
+    <line x1="848" y1="272" x2="848" y2="404" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)"/>
+    <line x1="880" y1="272" x2="880" y2="404" stroke-dasharray="5,4" marker-end="url(#os-arrow)"/>
+  </g>
+  <rect x="284" y="160" width="44" height="20" rx="2" fill="var(--dg-paper)"/>
+  <text class="dg-sans dg-anno" x="306" y="174.5" text-anchor="middle" fill="var(--dg-muted)">方向</text>
+  <rect x="792" y="160" width="44" height="20" rx="2" fill="var(--dg-paper)"/>
+  <text class="dg-sans dg-anno" x="814" y="174.5" text-anchor="middle" fill="var(--dg-muted)">成稿</text>
+  <rect x="572" y="370" width="44" height="20" rx="2" fill="var(--dg-paper)"/>
+  <text class="dg-sans dg-anno" x="594" y="384.5" text-anchor="middle" fill="var(--dg-muted)">读写</text>
+  <rect x="888" y="354" width="56" height="22" rx="2" fill="var(--dg-paper)"/>
+  <text class="dg-sans dg-anno" x="916" y="369" text-anchor="middle" fill="var(--dg-muted)">学习回流</text>
+  <rect x="184" y="72" width="176" height="64" rx="6" fill="var(--dg-paper)"/>
+  <rect x="184" y="72" width="176" height="64" rx="6" fill="var(--dg-accent-tint)" stroke="var(--dg-accent)" stroke-width="1.2"/>
+  <text class="dg-sans dg-node-name" x="272" y="101" text-anchor="middle" fill="var(--dg-ink)">选题决策</text>
+  <text class="dg-sans dg-node-sub" x="272" y="122" text-anchor="middle" fill="var(--dg-ink)" fill-opacity="0.72">定方向 · 定立意</text>
+  <rect x="760" y="72" width="176" height="64" rx="6" fill="var(--dg-paper)"/>
+  <rect x="760" y="72" width="176" height="64" rx="6" fill="var(--dg-accent-tint)" stroke="var(--dg-accent)" stroke-width="1.2"/>
+  <text class="dg-sans dg-node-name" x="848" y="101" text-anchor="middle" fill="var(--dg-ink)">扫码发布</text>
+  <text class="dg-sans dg-node-sub" x="848" y="122" text-anchor="middle" fill="var(--dg-ink)" fill-opacity="0.72">手机扫码授权 · 风控兜底</text>
+  <rect x="176" y="208" width="192" height="64" rx="6" fill="var(--dg-paper)"/>
+  <rect x="176" y="208" width="192" height="64" rx="6" fill="var(--dg-node)" stroke="var(--dg-ink)" stroke-width="1"/>
+  <g transform="translate(221.8 228)" aria-hidden="true"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z" fill="var(--dg-ink)" fill-rule="evenodd"/></g>
+  <text class="dg-sans dg-node-name" x="289" y="234" text-anchor="middle" fill="var(--dg-ink)">ChatGPT</text>
+  <text class="dg-sans dg-node-sub" x="289" y="255" text-anchor="middle" fill="var(--dg-muted)">保文风初稿</text>
+  <rect x="464" y="208" width="192" height="64" rx="6" fill="var(--dg-paper)"/>
+  <rect x="464" y="208" width="192" height="64" rx="6" fill="var(--dg-node)" stroke="var(--dg-ink)" stroke-width="1"/>
+  <g transform="translate(507 228)" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="var(--dg-ink)"/></g>
+  <text class="dg-sans dg-node-name" x="577" y="234" text-anchor="middle" fill="var(--dg-ink)">Gemini</text>
+  <text class="dg-sans dg-node-sub" x="577" y="255" text-anchor="middle" fill="var(--dg-muted)">去防御化终稿</text>
+  <rect x="752" y="208" width="192" height="64" rx="6" fill="var(--dg-paper)"/>
+  <rect x="752" y="208" width="192" height="64" rx="6" fill="var(--dg-node)" stroke="var(--dg-ink)" stroke-width="1"/>
+  <image x="785.6" y="228" width="24" height="24" href="assets/bhm/workbuddy.png"/>
+  <text class="dg-sans dg-node-name" x="865" y="234" text-anchor="middle" fill="var(--dg-ink)">WorkBuddy</text>
+  <text class="dg-sans dg-node-sub" x="865" y="255" text-anchor="middle" fill="var(--dg-muted)">找图 + 排版 Skill</text>
+  <rect x="176" y="404" width="768" height="76" rx="6" fill="var(--dg-paper)"/>
+  <rect x="176" y="404" width="768" height="76" rx="6" fill="var(--dg-store)" stroke="var(--dg-muted)" stroke-width="1"/>
+  <g transform="translate(200 430)" aria-hidden="true"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z" fill="var(--dg-ink)"/></g>
+  <text class="dg-sans dg-store-name" x="236" y="438" fill="var(--dg-ink)">Notion 共享记忆库</text>
+  <text class="dg-sans dg-store-sub" x="236" y="461" fill="var(--dg-muted)">PRD / 工作台 / 栏目与系列规划</text>
+  <text class="dg-sans dg-legend" x="24" y="548" fill="var(--dg-muted)">图注</text>
+  <g fill="none" stroke="var(--dg-muted)" stroke-width="1.2">
+    <line x1="176" y1="544" x2="206" y2="544" marker-end="url(#os-arrow)"/>
+    <line x1="300" y1="544" x2="330" y2="544" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)"/>
+    <line x1="416" y1="544" x2="446" y2="544" stroke-dasharray="5,4" marker-end="url(#os-arrow)"/>
+  </g>
+  <text class="dg-sans dg-legend" x="216" y="548.5" fill="var(--dg-muted)">流程</text>
+  <text class="dg-sans dg-legend" x="340" y="548.5" fill="var(--dg-muted)">读写</text>
+  <text class="dg-sans dg-legend" x="456" y="548.5" fill="var(--dg-muted)"><tspan class="dg-mono" font-size="11.5">STYLE_GUIDE.md</tspan><tspan> 学习回流</tspan></text>
+</svg>
+            </figure>
+
+            <!-- 移动端 / 平板：纵向堆叠版 -->
+            <figure class="os-figure os-mobile mt-6 lg:hidden">
+              <div class="osm">
+                <div class="osm-lane">
+                  <div class="osm-label">
+                    <span class="dg-mono dg-eyebrow">HUMAN-IN-THE-LOOP</span>
+                    <span class="dg-sans dg-lane-cn">上层</span>
+                  </div>
+                  <div class="osm-grid2">
+                    <div class="osm-node osm-node--focal">
+                      <span class="osm-node-name">选题决策</span>
+                      <span class="osm-node-sub">定方向 · 定立意</span>
+                    </div>
+                    <div class="osm-node osm-node--focal">
+                      <span class="osm-node-name">扫码发布</span>
+                      <span class="osm-node-sub">手机扫码授权 ·<br>风控兜底</span>
+                    </div>
+                  </div>
+                  <div class="osm-flows">
+                    <span>↓ 方向 → ChatGPT</span>
+                    <span>↑ 成稿 → 扫码发布</span>
+                  </div>
+                </div>
+
+                <div class="osm-lane">
+                  <div class="osm-label">
+                    <span class="dg-mono dg-eyebrow">MULTI-AGENT</span>
+                    <span class="dg-sans dg-lane-cn">中层 · 执行链</span>
+                  </div>
+                  <div class="osm-agent">
+                    <svg class="osm-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z" fill="currentColor" fill-rule="evenodd"/></svg>
+                    <div>
+                      <span class="osm-agent-name">ChatGPT</span>
+                      <span class="osm-agent-role">保文风初稿</span>
+                    </div>
+                  </div>
+                  <div class="osm-down" aria-hidden="true">
+                    <svg width="10" height="14" viewBox="0 0 10 14" fill="none"><path d="M5 0V12M1.5 8.5L5 12L8.5 8.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="osm-agent">
+                    <svg class="osm-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="currentColor"/></svg>
+                    <div>
+                      <span class="osm-agent-name">Gemini</span>
+                      <span class="osm-agent-role">去防御化终稿</span>
+                    </div>
+                  </div>
+                  <div class="osm-down" aria-hidden="true">
+                    <svg width="10" height="14" viewBox="0 0 10 14" fill="none"><path d="M5 0V12M1.5 8.5L5 12L8.5 8.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="osm-agent">
+                    <img class="osm-logo-img" src="assets/bhm/workbuddy.png" width="96" height="96" alt="">
+                    <div>
+                      <span class="osm-agent-name">WorkBuddy</span>
+                      <span class="osm-agent-role">找图 + 排版 Skill</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="osm-reflow">
+                  <svg width="12" height="26" viewBox="0 0 12 26" fill="none" aria-hidden="true"><path d="M6 0V22" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M2 17.5L6 23L10 17.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><span class="dg-mono">STYLE_GUIDE.md</span> 学习回流</span>
+                </div>
+
+                <div class="osm-lane">
+                  <div class="osm-label">
+                    <span class="dg-mono dg-eyebrow">SOURCE OF TRUTH</span>
+                    <span class="dg-sans dg-lane-cn">底层 · 单一事实源</span>
+                  </div>
+                  <div class="osm-store">
+                    <div class="osm-store-head">
+                      <svg class="osm-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z" fill="currentColor"/></svg>
+                      <div>
+                        <div class="osm-store-name">Notion 共享记忆库</div>
+                        <div class="osm-store-sub">PRD / 工作台 / 栏目与系列规划</div>
+                      </div>
+                    </div>
+                    <div class="osm-store-note">↕ 三个 Agent 均与此底座双向读写</div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <!-- 2.2 耗时阶梯 -->
+          <article class="reveal rounded-[28px] border border-border bg-card p-6 shadow-t-sm md:p-9">
+            <div class="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-end md:justify-between md:gap-8">
+              <div>
+                <h3 class="text-xl font-semibold leading-snug text-foreground md:text-2xl">从 98 分钟到 14 分钟：一篇公众号文章是怎么被提速的</h3>
+              </div>
+              <span class="inline-flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 self-start rounded-full bg-secondary px-4 py-2 text-sm font-medium text-foreground md:self-auto">
+                <i class="fa-solid fa-stopwatch text-primary-ink" aria-hidden="true"></i>
+                合计 −84 分钟（−86%）
+                <span class="font-normal text-muted-foreground">· 约为原来的 1/7</span>
+              </span>
+            </div>
+
+            <figure class="tl-figure mt-6 hidden lg:block">
+<svg class="tl-svg" viewBox="0 0 960 458" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tl-d-title tl-d-desc">
+  <title id="tl-d-title">耗时对比：四个版本的单篇平均制作耗时从 98 分钟降到 14 分钟</title>
+  <desc id="tl-d-desc">V0 纯人工 98 分钟；V1 引入 Gemini 后降至 53 分钟（−45 分钟，−46%）；V2 接入 WorkBuddy 后降至 40 分钟（−13 分钟，−25%）；V3 用 Notion 共享记忆库与排版 Skill 固化后降至 14 分钟（−26 分钟，−65%）。</desc>
+  <rect width="960" height="458" fill="var(--dg-paper)"/>
+
+  <g stroke="var(--dg-grid)" stroke-width="0.8">
+    <line x1="852.0" y1="28" x2="852.0" y2="392"/>
+    <line x1="732.0" y1="28" x2="732.0" y2="392"/>
+    <line x1="612.0" y1="28" x2="612.0" y2="392"/>
+    <line x1="492.0" y1="28" x2="492.0" y2="392"/>
+    <line x1="372.0" y1="28" x2="372.0" y2="392"/>
+  </g>
+  <line x1="252" y1="28" x2="252" y2="392" stroke="var(--dg-axis)" stroke-width="1"/>
+
+  <g class="dg-mono tg-tick" fill="var(--dg-muted)" text-anchor="middle">
+    <text x="252.0" y="416">0</text>
+    <text x="372.0" y="416">20</text>
+    <text x="492.0" y="416">40</text>
+    <text x="612.0" y="416">60</text>
+    <text x="732.0" y="416">80</text>
+    <text x="852.0" y="416">100</text>
+  </g>
+  <text x="552" y="440" class="dg-sans tg-axis-title" text-anchor="middle" fill="var(--dg-muted)">单篇平均耗时（分钟）</text>
+
+  <g class="dg-sans" text-anchor="end">
+    <text x="236" y="62" text-anchor="end"><tspan class="dg-mono tg-row-ver" fill="var(--dg-accent)">V0</tspan><tspan class="tg-row-name" dx="8" fill="var(--dg-ink)">纯人工</tspan></text>
+    <text x="236" y="162" text-anchor="end"><tspan class="dg-mono tg-row-ver" fill="var(--dg-accent)">V1</tspan><tspan class="tg-row-name" dx="8" fill="var(--dg-ink)">引入 Gemini</tspan></text>
+    <text x="236" y="262" text-anchor="end"><tspan class="dg-mono tg-row-ver" fill="var(--dg-accent)">V2</tspan><tspan class="tg-row-name" dx="8" fill="var(--dg-ink)">接入 WorkBuddy</tspan></text>
+    <text x="236" y="362" text-anchor="end"><tspan class="dg-mono tg-row-ver" fill="var(--dg-accent)">V3</tspan><tspan class="tg-row-name" dx="8" fill="var(--dg-ink)">Notion 共享库 + Skill</tspan></text>
+  </g>
+
+  <rect x="252" y="40" width="588.0" height="34" fill="var(--dg-muted-tint)" stroke="var(--dg-muted)" stroke-width="1" data-name="V0 纯人工" data-value="98"/>
+  <rect x="252" y="140" width="318.0" height="34" fill="var(--dg-muted-tint)" stroke="var(--dg-muted)" stroke-width="1" data-name="V1 引入 Gemini" data-value="53"/>
+  <rect x="252" y="240" width="240.0" height="34" fill="var(--dg-muted-tint)" stroke="var(--dg-muted)" stroke-width="1" data-name="V2 接入 WorkBuddy" data-value="40"/>
+  <rect x="252" y="340" width="84.0" height="34" fill="var(--dg-accent-tint)" stroke="var(--dg-accent)" stroke-width="1" data-name="V3 Notion 共享库 + Skill" data-value="14"/>
+
+  <text x="850.0" y="63" class="dg-sans"><tspan class="tg-val" fill="var(--dg-muted)">98</tspan><tspan class="tg-unit" dx="2" fill="var(--dg-muted)"> 分钟</tspan></text>
+  <text x="580.0" y="163" class="dg-sans"><tspan class="tg-val" fill="var(--dg-muted)">53</tspan><tspan class="tg-unit" dx="2" fill="var(--dg-muted)"> 分钟</tspan></text>
+  <text x="502.0" y="263" class="dg-sans"><tspan class="tg-val" fill="var(--dg-muted)">40</tspan><tspan class="tg-unit" dx="2" fill="var(--dg-muted)"> 分钟</tspan></text>
+  <text x="346.0" y="363" class="dg-sans"><tspan class="tg-val" fill="var(--dg-accent)">14</tspan><tspan class="tg-unit" dx="2" fill="var(--dg-accent)"> 分钟</tspan></text>
+
+  <!-- 三次下降 -->
+  <path d="M252 102.5 v13 M247.4 111.1 L252 115.7 L256.6 111.1" fill="none" stroke="var(--dg-accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="272" y="111.5" class="dg-sans"><tspan class="tg-drop" fill="var(--dg-accent)">−45 分钟 · −46%</tspan><tspan class="tg-drop-name" dx="12" fill="var(--dg-ink)">引入 Gemini</tspan><tspan class="tg-drop-text" fill="var(--dg-muted)">：治「防御性写作」，改稿从重写变成微调</tspan></text>
+  <path d="M252 202.5 v13 M247.4 211.1 L252 215.7 L256.6 211.1" fill="none" stroke="var(--dg-accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="272" y="211.5" class="dg-sans"><tspan class="tg-drop" fill="var(--dg-accent)">−13 分钟 · −25%</tspan><tspan class="tg-drop-name" dx="12" fill="var(--dg-ink)">接入 WorkBuddy</tspan><tspan class="tg-drop-text" fill="var(--dg-muted)">：找图与排版交给 Agent</tspan></text>
+  <path d="M252 302.5 v13 M247.4 311.1 L252 315.7 L256.6 311.1" fill="none" stroke="var(--dg-accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="272" y="311.5" class="dg-sans"><tspan class="tg-drop" fill="var(--dg-accent)">−26 分钟 · −65%</tspan><tspan class="tg-drop-name" dx="12" fill="var(--dg-ink)">Notion 共享记忆库 + 排版 Skill 固化</tspan><tspan class="tg-drop-text" fill="var(--dg-muted)">：去掉跨 Agent 搬运与反复纠偏</tspan></text>
+</svg>
+            </figure>
+
+            <figure class="tl-figure mt-6 lg:hidden">
+              <div class="mx-auto max-w-[22.5rem] sm:max-w-[26rem]">
+                <p class="mb-2.5 text-[11px] text-muted-foreground">单篇平均耗时 · 分钟</p>
+<svg class="tl-svg" viewBox="0 16 300 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tl-m-title tl-m-desc">
+  <title id="tl-m-title">耗时对比：V0 98 分钟、V1 53 分钟、V2 40 分钟、V3 14 分钟</title>
+  <desc id="tl-m-desc">四个版本的单篇平均制作耗时依次为 98、53、40、14 分钟。</desc>
+  <rect width="300" height="276" fill="var(--dg-paper)"/>
+  <g stroke="var(--dg-grid)" stroke-width="0.8">
+    <line x1="20" y1="40.0" x2="280" y2="40.0"/>
+    <line x1="20" y1="140.0" x2="280" y2="140.0"/>
+  </g>
+  <line x1="20" y1="240" x2="280" y2="240" stroke="var(--dg-axis)" stroke-width="1"/>
+    <rect x="32" y="44.0" width="38" height="196.0" fill="var(--dg-muted-tint)" stroke="var(--dg-muted)" stroke-width="1"/>
+    <rect x="98" y="134.0" width="38" height="106.0" fill="var(--dg-muted-tint)" stroke="var(--dg-muted)" stroke-width="1"/>
+    <rect x="164" y="160.0" width="38" height="80.0" fill="var(--dg-muted-tint)" stroke="var(--dg-muted)" stroke-width="1"/>
+    <rect x="230" y="212.0" width="38" height="28.0" fill="var(--dg-accent-tint)" stroke="var(--dg-accent)" stroke-width="1"/>
+    <text x="51" y="36.0" text-anchor="middle" class="dg-sans tg-m-total" fill="var(--dg-ink)">98</text>
+    <text x="117" y="126.0" text-anchor="middle" class="dg-sans tg-m-total" fill="var(--dg-ink)">53</text>
+    <text x="183" y="152.0" text-anchor="middle" class="dg-sans tg-m-total" fill="var(--dg-ink)">40</text>
+    <text x="249" y="204.0" text-anchor="middle" class="dg-sans tg-m-total" fill="var(--dg-accent)">14</text>
+    <text x="51" y="262" text-anchor="middle" class="dg-sans tg-m-cat" fill="var(--dg-ink)">V0</text>
+    <text x="117" y="262" text-anchor="middle" class="dg-sans tg-m-cat" fill="var(--dg-ink)">V1</text>
+    <text x="183" y="262" text-anchor="middle" class="dg-sans tg-m-cat" fill="var(--dg-ink)">V2</text>
+    <text x="249" y="262" text-anchor="middle" class="dg-sans tg-m-cat" fill="var(--dg-accent)">V3</text>
+</svg>
+
+                <ul class="mt-5 space-y-2.5 text-[13px] leading-relaxed">
+                  <li class="flex gap-2">
+                    <span class="mt-px shrink-0 font-semibold text-primary-ink" aria-hidden="true">↓</span>
+                    <p><span class="font-semibold text-primary-ink">−45 分钟 · −46%</span>　<span class="font-medium text-foreground">引入 Gemini</span><span class="text-muted-foreground">：治「防御性写作」，改稿从重写变成微调</span></p>
+                  </li>
+                  <li class="flex gap-2">
+                    <span class="mt-px shrink-0 font-semibold text-primary-ink" aria-hidden="true">↓</span>
+                    <p><span class="font-semibold text-primary-ink">−13 分钟 · −25%</span>　<span class="font-medium text-foreground">接入 WorkBuddy</span><span class="text-muted-foreground">：找图与排版交给 Agent</span></p>
+                  </li>
+                  <li class="flex gap-2">
+                    <span class="mt-px shrink-0 font-semibold text-primary-ink" aria-hidden="true">↓</span>
+                    <p><span class="font-semibold text-primary-ink">−26 分钟 · −65%</span>　<span class="font-medium text-foreground">Notion 共享记忆库 + 排版 Skill 固化</span><span class="text-muted-foreground">：去掉跨 Agent 搬运与反复纠偏</span></p>
+                  </li>
+                </ul>
+              </div>
+            </figure>
+          </article>
+
+          <!-- 2.3 Before / After -->
+          <article class="reveal rounded-[28px] border border-border bg-card p-6 shadow-t-sm md:p-9">
+            <header class="flex flex-col gap-3 border-b border-border pb-6 md:flex-row md:items-end md:justify-between md:gap-8">
+              <div>
+                <h3 class="text-xl font-semibold leading-snug text-foreground md:text-2xl">
+                  <span class="block text-[0.78em] font-semibold" lang="en">Before / After</span>
+                  <span class="mt-1 block">我们的Bad Case解决示例</span>
+                </h3>
+              </div>
+            </header>
+
+            <div class="ba1">
+              <div class="ba1-grid">
+                <section class="ba1-col ba1-before" aria-label="Before">
+                  <div class="ba1-head">
+                    <div class="ba1-head-l">
+                      <span class="ba1-tag ba1-tag--b">Before</span>
+                      <span class="ba1-sub">ChatGPT 初稿 · 散落在第 1 / 2 / 3 段</span>
+                    </div>
+                    <span class="ba1-count ba1-count--b">同一来源 <b>×3</b></span>
+                  </div>
+                  <ol class="ba1-list">
+                    <li class="ba1-row">
+                      <span class="ba1-no">01</span>
+                      <p class="ba1-q">「根据 CCIA Research Center 与 Morning Consult 发布的<span class="ba1-nb"><mark class="ba1-bad">《2026 SPICE Report》</mark>，</span>49% 的美国成年受访者表示……」</p>
+                    </li>
+                    <li class="ba1-row">
+                      <span class="ba1-no">02</span>
+                      <p class="ba1-q">「但<span class="ba1-nb"><mark class="ba1-bad">《2026 SPICE Report》</mark></span>的调查显示……」</p>
+                    </li>
+                    <li class="ba1-row">
+                      <span class="ba1-no">03</span>
+                      <p class="ba1-q">「<span class="ba1-nb"><mark class="ba1-bad">《2026 SPICE Report》</mark></span>显示，在已经使用过 AI Agent 的受访者中……」</p>
+                    </li>
+                  </ol>
+                </section>
+
+                <section class="ba1-col ba1-after" aria-label="After">
+                  <div class="ba1-head">
+                    <div class="ba1-head-l">
+                      <span class="ba1-tag ba1-tag--a">After</span>
+                      <span class="ba1-sub">Gemini 终稿 · 收拢进第 1 段</span>
+                    </div>
+                    <span class="ba1-count ba1-count--a">同一来源 <b>×1</b></span>
+                  </div>
+                  <p class="ba1-p">「根据 CCIA Research Center 与 Morning Consult 联合发布的<span class="ba1-nb"><mark class="ba1-keep">《2026 SPICE Report》</mark>，</span>49% 的受访者……但同一份调研的后半部分，却揭示了 C 端用户对 Personal Agent 极其矛盾的心理。首先是信任边界的快速收紧……其次是极高的可替代性……」</p>
+                  <div class="ba1-chain" aria-label="三组数据的递进链条">
+                    <span class="ba1-stat"><b>49%</b>有需求</span>
+                    <span class="ba1-step"><span class="ba1-arrow" aria-hidden="true">→</span><span class="ba1-stat"><b>27%</b>不敢放权</span></span>
+                    <span class="ba1-step"><span class="ba1-arrow" aria-hidden="true">→</span><span class="ba1-stat"><b>44%</b>可替代</span></span>
+                  </div>
+                </section>
+              </div>
+
+              <div class="ba1-gov">
+                <span class="ba1-gov-label">治理动作</span>
+                <ol class="ba1-gov-list">
+                  <li><span class="ba1-gov-no">01</span>全篇仅完整点名 1 次</li>
+                  <li><span class="ba1-gov-no">02</span>去掉「美国成年」等冗余限定</li>
+                  <li><span class="ba1-gov-no">03</span>3 组数据重排为「有需求 → 不敢放权 → 可替代」的递进链条</li>
+                </ol>
+              </div>
+              <p class="ba1-src">出自《我们真的需要一个独立的 Personal Agent 吗？》· 2026-12</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 · Our contents
+         ============================================================ -->
+    <section id="contents" class="relative z-[2] pb-16 md:pb-20" aria-labelledby="contents-title">
+      <div class="mx-auto max-w-6xl px-6">
+
+        <header class="reveal mb-8">
+          <h2 id="contents-title" class="text-2xl font-semibold leading-snug text-foreground md:text-3xl">
+            <span class="block text-[0.78em] font-semibold" lang="en"><span class="font-mono text-primary-ink">02</span> Our contents</span>
+            <span class="mt-1 block">我们的内容</span>
+          </h2>
+          <p class="mt-2 text-base leading-relaxed text-muted-foreground">三个观察组，三条长期追踪的线索。</p>
+        </header>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <article class="reveal rounded-[28px] bg-secondary p-6 md:p-7">
+            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-ink">01</span>
+            <h3 class="mt-3 text-xl font-semibold text-foreground">技术观察组</h3>
+            <dl class="mt-5 space-y-3 text-[15px] leading-[1.85]">
+              <div class="flex gap-3">
+                <dt class="w-9 shrink-0 font-medium text-primary-ink">关注</dt>
+                <dd class="text-muted-foreground [text-wrap:pretty]">人工智能及相关技术的发展</dd>
+              </div>
+              <div class="flex gap-3">
+                <dt class="w-9 shrink-0 font-medium text-primary-ink">尝试</dt>
+                <dd class="text-muted-foreground [text-wrap:pretty]">拆解技术概念、理解底层逻辑，将晦涩的技术术语转化为普通人可以看懂的文章</dd>
+              </div>
+              <div class="flex gap-3">
+                <dt class="w-9 shrink-0 font-medium text-primary-ink">观察</dt>
+                <dd class="text-muted-foreground [text-wrap:pretty]">新技术如何改变软件与产品</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="reveal rounded-[28px] bg-secondary p-6 md:p-7" style="--reveal-delay: 0.08s">
+            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-ink">02</span>
+            <h3 class="mt-3 text-xl font-semibold text-foreground">商业观察组</h3>
+            <dl class="mt-5 space-y-3 text-[15px] leading-[1.85]">
+              <div class="flex gap-3">
+                <dt class="w-9 shrink-0 font-medium text-primary-ink">关注</dt>
+                <dd class="text-muted-foreground [text-wrap:pretty]">人工智能及相关技术对商业世界的影响</dd>
+              </div>
+              <div class="flex gap-3">
+                <dt class="w-9 shrink-0 font-medium text-primary-ink">尝试</dt>
+                <dd class="text-muted-foreground [text-wrap:pretty]">分析产品的商业逻辑、企业的竞争策略与商业模式</dd>
+              </div>
+              <div class="flex gap-3">
+                <dt class="w-9 shrink-0 font-medium text-primary-ink">观察</dt>
+                <dd class="text-muted-foreground [text-wrap:pretty]">新技术如何重塑产业格局与组织形态</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="reveal rounded-[28px] bg-secondary p-6 md:p-7" style="--reveal-delay: 0.16s">
+            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-ink">03</span>
+            <h3 class="mt-3 text-xl font-semibold text-foreground">社会观察组</h3>
+            <dl class="mt-5 space-y-3 text-[15px] leading-[1.85]">
+              <div class="flex gap-3">
+                <dt class="w-9 shrink-0 font-medium text-primary-ink">关注</dt>
+                <dd class="text-muted-foreground [text-wrap:pretty]">人工智能及相关技术对社会生活的影响</dd>
+              </div>
+              <div class="flex gap-3">
+                <dt class="w-9 shrink-0 font-medium text-primary-ink">尝试</dt>
+                <dd class="text-muted-foreground [text-wrap:pretty]">理解技术背后的社会现象、利益关系与行为变化</dd>
+              </div>
+              <div class="flex gap-3">
+                <dt class="w-9 shrink-0 font-medium text-primary-ink">观察</dt>
+                <dd class="text-muted-foreground [text-wrap:pretty]">新技术如何改变个体的生活、工作方式与社会关系</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+
+        <!-- 精选阅读 -->
+        <article class="reveal mt-5 rounded-[28px] border border-border bg-card p-6 shadow-t-sm md:p-9">
+          <div class="flex flex-wrap items-end justify-between gap-2 border-b border-border pb-5">
+            <div>
+              <h3 class="text-xl font-semibold text-foreground md:text-2xl">先从这三篇读起</h3>
+            </div>
+          </div>
+
+          <ol>
+            <li class="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-3 border-b border-border px-1 py-4">
+              <span class="font-mono text-[11px] font-semibold text-primary-ink">01</span>
+              <div>
+                <span class="block text-xs text-muted-foreground">商业观察 · 2026.12</span>
+                <span class="mt-1 block text-[16px] font-medium leading-relaxed text-foreground">我们真的需要一个独立的 Personal Agent 吗？</span>
+              </div>
+              <span class="hidden rounded-full border border-border px-2.5 py-0.5 text-[11px] text-muted-foreground sm:inline">商业观察</span>
+            </li>
+            <li class="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-3 border-b border-border px-1 py-4">
+              <span class="font-mono text-[11px] font-semibold text-primary-ink">02</span>
+              <div>
+                <span class="block text-xs text-muted-foreground">技术观察 · 2026.12</span>
+                <span class="mt-1 block text-[16px] font-medium leading-relaxed text-foreground">什么是 GEO？</span>
+              </div>
+              <span class="hidden rounded-full border border-border px-2.5 py-0.5 text-[11px] text-muted-foreground sm:inline">技术观察</span>
+            </li>
+            <li class="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-3 px-1 py-4">
+              <span class="font-mono text-[11px] font-semibold text-primary-ink">03</span>
+              <div>
+                <span class="block text-xs text-muted-foreground">技术观察 · 2026.12</span>
+                <span class="mt-1 block text-[16px] font-medium leading-relaxed text-foreground">从0开始，教你创建属于自己的skill</span>
+              </div>
+              <span class="hidden rounded-full border border-border px-2.5 py-0.5 text-[11px] text-muted-foreground sm:inline">技术观察</span>
+            </li>
+          </ol>
+
+          <p class="mt-3 text-[13px] leading-relaxed text-muted-foreground">
+            全部文章在公众号「人机之间」更新。<a href="#follow" class="font-medium text-primary-ink underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary">前往关注 ↓</a>
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 · Follow（站点反色卡版式）
+         ============================================================ -->
+    <section id="follow" class="relative z-[2] pb-20 md:pb-24" aria-labelledby="follow-title">
+      <div class="mx-auto max-w-6xl px-6">
+        <article class="reveal overflow-hidden rounded-[28px] bg-invert-bg p-7 text-invert-fg md:p-10">
+          <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
+            <div>
+              <h2 id="follow-title" class="text-2xl font-semibold text-invert-fg md:text-4xl">
+                <span class="block text-[0.72em] font-semibold" lang="en">Follow us</span>
+                <span class="mt-1 block">在微信里找到我们</span>
+              </h2>
+              <p class="mt-4 text-[16px] leading-[1.9] text-invert-muted">
+                微信搜一搜<strong class="font-semibold text-invert-fg">「人机之间」</strong>，或扫描二维码关注。
+              </p>
+              <div class="mt-5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-invert-muted" aria-label="微信搜一搜：人机之间">
+                <i class="fa-solid fa-magnifying-glass text-xs" aria-hidden="true"></i>
+                <span>微信搜一搜</span>
+                <b class="font-semibold tracking-wide text-invert-fg">人机之间</b>
+              </div>
+              <p class="mt-6 text-[13px] tracking-[0.16em] text-invert-muted">理解技术，观察变化。</p>
+            </div>
+
+            <div class="flex flex-col items-center gap-3">
+              <div class="rounded-2xl bg-white p-3 shadow-t-lg">
+                <img src="assets/bhm/qr-bhm.jpg" width="430" height="430" loading="lazy"
+                     alt="人机之间 BH&amp;M 微信公众号二维码" class="block h-40 w-40 rounded-lg md:h-48 md:w-48">
+              </div>
+              <p class="text-xs tracking-wide text-invert-muted">微信扫码关注公众号</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       页脚
+       ============================================================ -->
+  <footer data-dom-id="site-footer" class="border-t border-border bg-card">
+    <div class="mx-auto max-w-6xl px-6 py-8">
+      <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+        <p class="text-sm text-muted-foreground">&copy; 2026 谢民辉. 保留所有权利.</p>
+        <div class="flex items-center gap-4">
+          <a href="index.html" data-dom-id="footer-index" aria-label="首页"
+             class="text-muted-foreground transition-colors hover:text-primary">
+            <i class="fa-solid fa-house text-sm" aria-hidden="true"></i>
+          </a>
+          <a href="project.html" data-dom-id="footer-project" aria-label="项目详情"
+             class="text-muted-foreground transition-colors hover:text-primary">
+            <i class="fa-solid fa-folder-open text-sm" aria-hidden="true"></i>
+          </a>
+          <a href="experience.html" data-dom-id="footer-experience" aria-label="工作经历"
+             class="text-muted-foreground transition-colors hover:text-primary">
+            <i class="fa-solid fa-briefcase text-sm" aria-hidden="true"></i>
+          </a>
+          <a href="bhm.html" data-dom-id="footer-bhm" aria-label="人机之间"
+             class="text-muted-foreground transition-colors hover:text-primary">
+            <i class="fa-solid fa-pen-nib text-sm" aria-hidden="true"></i>
+          </a>
+          <a href="contact.html" data-dom-id="footer-contact" aria-label="联系方式"
+             class="text-muted-foreground transition-colors hover:text-primary">
+            <i class="fa-solid fa-envelope text-sm" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+      <p class="mt-4 text-center text-xs text-muted-foreground">
+        本网站部署在 GitHub Pages，部分网络可能需要 VPN 访问。
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- 主题：默认浅色，深色为可选（localStorage 持久化） ---------- */
+      var root = document.documentElement;
+      var toggle = document.getElementById('themeToggle');
+      var moon = toggle.querySelector('[data-icon="moon"]');
+      var sun = toggle.querySelector('[data-icon="sun"]');
+
+      function syncIcon() {
+        var isDark = root.classList.contains('dark');
+        moon.classList.toggle('hidden', isDark);
+        sun.classList.toggle('hidden', !isDark);
+        toggle.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+      }
+
+      function applyStoredTheme() {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) { /* 隐私模式等 */ }
+        if (saved === 'dark') {
+          root.classList.add('dark');
+        } else {
+          root.classList.remove('dark');
+        }
+        syncIcon();
+      }
+
+      applyStoredTheme();
+
+      toggle.addEventListener('click', function () {
+        root.classList.toggle('dark');
+        var isDark = root.classList.contains('dark');
+        try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) { /* 忽略 */ }
+        syncIcon();
+      });
+
+      /* ---------- 滚动进场（上移淡入 + 分层延迟） ---------- */
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        reveals.forEach(function (el) { observer.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      /* ---------- 导航滚动变形（下滚后胶囊收窄 + 阴影加重） ---------- */
+      var ticking = false;
+      function onScroll() {
+        document.body.classList.toggle('is-scrolled', window.pageYOffset > 12);
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(onScroll);
+          ticking = true;
+        }
+      }, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+</body>
+</html>
