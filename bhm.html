@@ -7,7 +7,7 @@
   <meta name="description" content="人机之间 BH&amp;M —— 理解技术，观察变化。关注 AI 如何改变软件与产品、商业与组织，以及个体的工作与生活。">
 
   <!-- 本地静态样式：Tailwind 预编译产物（改样式后运行 npm run build:css） + Font Awesome 本地字体 -->
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/icons.css">
   <link rel="stylesheet" href="assets/tailwind.css">
 
   <!-- 图标与分享卡片 -->
@@ -518,19 +518,19 @@
          ============================================================ -->
     <section id="why" class="relative z-[2] pb-16 md:pb-20" aria-labelledby="why-title">
       <div class="mx-auto max-w-6xl px-6">
-        <h2 id="why-title" class="text-2xl font-semibold leading-snug text-foreground md:text-3xl">
+        <h2 id="why-title" class="reveal text-2xl font-semibold leading-snug text-foreground md:text-3xl" style="--reveal-delay: 0.04s">
           <span class="block text-[0.78em] font-semibold" lang="en">Why BH&amp;M?</span>
           <span class="mt-1 block">为什么要做人机之间？</span>
         </h2>
 
         <div class="mt-6 space-y-5 text-justify text-[16px] leading-[1.9] text-muted-foreground md:text-[17px]">
-          <p>这两年，AI 的进展几乎都写在论文、博客和产品更新日志里。RLHF、SFT、上下文窗口、Agent、RAG……这些词决定了技术能做什么、产品会变成什么，却大多只在少数人之间流通。传到大众耳朵里的，往往只剩下：“AI 又升级了”“某个岗位要消失了”……至于它为什么发生、怎么发生、会怎样进入普通人的工作与生活，却很少有人愿意用通俗的话讲清楚。</p>
+          <p class="reveal" style="--reveal-delay: 0.10s">这两年，AI 的进展几乎都写在论文、博客和产品更新日志里。RLHF、SFT、上下文窗口、Agent、RAG……这些词决定了技术能做什么、产品会变成什么，却大多只在少数人之间流通。传到大众耳朵里的，往往只剩下：“AI 又升级了”“某个岗位要消失了”……至于它为什么发生、怎么发生、会怎样进入普通人的工作与生活，却很少有人愿意用通俗的话讲清楚。</p>
 
-          <p>人机之间想做的，就是补上这一段。</p>
+          <p class="reveal" style="--reveal-delay: 0.16s">人机之间想做的，就是补上这一段。</p>
 
-          <p>我们站在技术与人的交界处，关注 AI 如何改变软件与产品，如何重塑公司与商业模式，又如何渗入个体的工作、生活与社会关系。</p>
+          <p class="reveal" style="--reveal-delay: 0.22s">我们站在技术与人的交界处，关注 AI 如何改变软件与产品，如何重塑公司与商业模式，又如何渗入个体的工作、生活与社会关系。</p>
 
-          <p class="!mt-8 pt-1 text-xl font-semibold leading-relaxed text-foreground [text-wrap:balance] md:text-2xl">和我们一起，观察世界的<span class="bhm-underline">下一种可能</span>。</p>
+          <p class="reveal !mt-8 pt-1 text-xl font-semibold leading-relaxed text-foreground [text-wrap:balance] md:text-2xl" style="--reveal-delay: 0.28s">和我们一起，观察世界的<span class="bhm-underline">下一种可能</span>。</p>
         </div>
       </div>
     </section>
@@ -691,7 +691,7 @@
                     <svg width="10" height="14" viewBox="0 0 10 14" fill="none"><path d="M5 0V12M1.5 8.5L5 12L8.5 8.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </div>
                   <div class="osm-agent">
-                    <img class="osm-logo-img" src="assets/bhm/workbuddy.png" width="96" height="96" alt="">
+                    <img class="osm-logo-img" src="assets/bhm/workbuddy.png" width="48" height="48" alt="">
                     <div>
                       <span class="osm-agent-name">WorkBuddy</span>
                       <span class="osm-agent-role">找图 + 排版 Skill</span>
@@ -1044,7 +1044,7 @@
 
             <div class="flex flex-col items-center gap-3">
               <div class="rounded-2xl bg-white p-3 shadow-t-lg">
-                <img src="assets/bhm/qr-bhm.jpg" width="430" height="430" loading="lazy"
+                <img src="assets/bhm/qr-bhm.png" width="448" height="448" loading="lazy" decoding="async"
                      alt="人机之间 BH&amp;M 微信公众号二维码" class="block h-40 w-40 rounded-lg md:h-48 md:w-48">
               </div>
               <p class="text-xs tracking-wide text-invert-muted">微信扫码关注公众号</p>

@@ -7,8 +7,13 @@
   <meta name="description" content="谢民辉的个人主页 —— AI 产品 · 工作流设计 · AI 时代 Builder">
 
   <!-- 本地静态样式：Tailwind 预编译产物（改样式后运行 npm run build:css） + Font Awesome 本地字体 -->
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/icons.css">
   <link rel="stylesheet" href="assets/tailwind.css">
+
+  <!-- 首屏肖像预加载：支持 AVIF 的浏览器直接取小图；其余在 picture 内回退 webp / jpg -->
+  <link rel="preload" as="image" type="image/avif" href="assets/portrait/portrait-640.avif"
+        imagesrcset="assets/portrait/portrait-416.avif 416w, assets/portrait/portrait-640.avif 640w"
+        imagesizes="(min-width: 768px) 288px, 208px">
 
   <!-- 图标与分享卡片 -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -472,8 +477,16 @@
           <figure class="reveal order-first flex justify-center md:order-last md:justify-end" style="--reveal-delay: 0.12s">
             <div class="relative">
               <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-[32px] bg-secondary md:translate-x-4 md:translate-y-4" aria-hidden="true"></div>
-              <img src="个人图片.jpg" alt="谢民辉个人照片"
-                   class="relative h-52 w-52 rounded-[32px] border border-border object-cover shadow-t-lg md:h-72 md:w-72">
+              <picture>
+                <source type="image/avif" srcset="assets/portrait/portrait-416.avif 416w, assets/portrait/portrait-640.avif 640w"
+                        sizes="(min-width: 768px) 288px, 208px">
+                <source type="image/webp" srcset="assets/portrait/portrait-416.webp 416w, assets/portrait/portrait-640.webp 640w"
+                        sizes="(min-width: 768px) 288px, 208px">
+                <img src="assets/portrait/portrait-640.jpg" srcset="assets/portrait/portrait-416.jpg 416w, assets/portrait/portrait-640.jpg 640w"
+                     sizes="(min-width: 768px) 288px, 208px"
+                     width="640" height="800" alt="谢民辉个人照片" decoding="async" fetchpriority="high"
+                     class="relative h-52 w-52 rounded-[32px] border border-border object-cover shadow-t-lg md:h-72 md:w-72">
+              </picture>
             </div>
           </figure>
         </div>
@@ -631,7 +644,7 @@
           <article class="reveal flex flex-col gap-5 rounded-[28px] border border-border bg-card px-6 py-6 shadow-t-xs md:col-span-12 md:flex-row md:items-center md:justify-between md:px-9 md:py-7" style="--reveal-delay: 0.05s">
             <div class="flex items-center gap-5">
               <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-1.5">
-                <img src="assets/logo-swpu.png" alt="西南石油大学校徽" class="h-full w-full object-contain">
+                <img src="assets/logo-swpu.webp" alt="西南石油大学校徽" width="120" height="120" loading="lazy" decoding="async" class="h-full w-full object-contain">
               </div>
               <div>
                 <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">05 — Education</p>

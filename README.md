@@ -14,7 +14,7 @@ contact.html      联系方式
 assets/           静态资源（样式产物、本地字体/图标、图片、简历 PDF 等）
 ```
 
-技术栈：原生 HTML + **本地预编译 Tailwind CSS**（`assets/tailwind.css`）+ **本地 Font Awesome**（`assets/fontawesome/`）+ **系统字体优先 + Noto Sans SC 子集兜底**（`assets/fonts/`，系统字形覆盖时不会下载）+ 原生 JS。页面运行时不依赖任何外部 CDN；深浅色双主题，移动端适配。
+技术栈：原生 HTML + **本地预编译 Tailwind CSS**（`assets/tailwind.css`）+ **图标子集**（`assets/icons.css`：只保留页面用到的 48 个 Font Awesome Free 图标，字体子集以 base64 内嵌，单文件约 12KB、无字体请求）+ **系统字体优先 + Noto Sans SC 子集兜底**（`assets/fonts/`，系统字形覆盖时不会下载）+ 原生 JS。页面运行时不依赖任何外部 CDN；深浅色双主题，移动端适配。
 
 ### 样式构建
 
@@ -26,6 +26,18 @@ npm run build:css  # src: assets/tailwind.src.css → assets/tailwind.css
 ```
 
 配置见 `tailwind.config.js`；`node_modules/` 不入库。直接改 HTML 内容/内联样式无需构建。
+
+### 图标（Font Awesome 子集）
+
+页面里仍写标准 Font Awesome 标记（如 `<i class="fa-solid fa-house" aria-hidden="true">`），实际由 `assets/icons.css` 渲染：只包含 5 个页面用到的 48 个图标（solid 36 / regular 6 / brands 6），woff2 子集合计约 7KB，以 base64 内嵌在 CSS 中（不再单独请求字体文件）。
+
+新增图标后重新生成一次（依赖 `pip install fonttools brotli`）：
+
+```bash
+python tools/build_icons.py
+```
+
+源码在 `assets/fontawesome/`（Font Awesome Free 6.5.2；仅构建时读取，页面不加载）。
 
 ## 配套 Skill：site-release-workflow
 
