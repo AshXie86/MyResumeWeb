@@ -2,8 +2,8 @@
 
 ## 页面与结构
 
-- `project.html`：项目展示页，现为轮播形式（2026-12-01 改版）——顶部 `carousel-tabs` 标签导航切换，卡片为绝对定位 `project-slide`（`is-active` / `is-prev` / `is-next`），舞台 `#projectCarousel` 高度由 JS 依据当前卡片动态设置；无左右箭头。项目按时间从新到旧排序：Music Hub → jd-forge → 原神商业化分析 → 数据赋能研究 → 绿色供应链研究。
-- 卡片格式（project 页）：标题 + 时间/角色 + 右上标签、项目简介（p + ul）、方法/工具标签（`rounded-full border bg-secondary` 胶囊）、项目文件区（download-drop：PDF 下载按钮走 `raw.githubusercontent.com` 链接；开源项目用 GitHub 仓库块，参照 jd-forge / Music Hub 卡片）。
+- `project.html`：项目展示页，现为轮播形式（2026-12-01 改版）——顶部 `carousel-tabs` 标签导航切换，卡片为绝对定位 `project-slide`（`is-active` / `is-prev` / `is-next`），舞台 `#projectCarousel` 高度由 JS 依据当前卡片动态设置；无左右箭头。项目按时间从新到旧排序：Music Hub → hiring-brief → 原神商业化分析 → 数据赋能研究 → 绿色供应链研究。
+- 卡片格式（project 页）：标题 + 时间/角色 + 右上标签、项目简介（p + ul）、方法/工具标签（`rounded-full border bg-secondary` 胶囊）、项目文件区（download-drop：PDF 下载按钮走 `raw.githubusercontent.com` 链接；开源项目用 GitHub 仓库块，参照 hiring-brief / Music Hub 卡片）。
 - 其他页：`index.html`（首页/概览）、`experience.html`（经历）、`contact.html`（联系）。页面标题/导语为中性「项目展示」表述，不要再出现「研究项目」单一表述。
 - 全站 Tailwind CDN + `style.css` 内 CSS 变量主题 + FontAwesome 6.5.2 + 深浅色双主题（`localStorage` 持久化）。新元素不带任何 `data-page-node-id` / `<!--pnid:-->` 标记（那是资料库平台注入的，GitHub 版没有）。
 

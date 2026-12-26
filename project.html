@@ -578,7 +578,7 @@
       <div class="reveal no-scrollbar -mx-1 mb-6 flex gap-2 overflow-x-auto px-1 pb-1 md:hidden" role="tablist" aria-label="项目切换" style="--reveal-delay: 0.04s">
         <button type="button" class="project-tab pill-tab is-active" role="tab" id="ptab-m-1" aria-selected="true" aria-controls="panel-1" data-index="0">Editorial OS</button>
         <button type="button" class="project-tab pill-tab" role="tab" id="ptab-m-2" aria-selected="false" aria-controls="panel-2" data-index="1">Music Hub</button>
-        <button type="button" class="project-tab pill-tab" role="tab" id="ptab-m-3" aria-selected="false" aria-controls="panel-3" data-index="2">jd-forge</button>
+        <button type="button" class="project-tab pill-tab" role="tab" id="ptab-m-3" aria-selected="false" aria-controls="panel-3" data-index="2">hiring-brief</button>
         <button type="button" class="project-tab pill-tab" role="tab" id="ptab-m-4" aria-selected="false" aria-controls="panel-4" data-index="3">发布工作流</button>
         <button type="button" class="project-tab pill-tab" role="tab" id="ptab-m-5" aria-selected="false" aria-controls="panel-5" data-index="4">原神商业化</button>
         <button type="button" class="project-tab pill-tab" role="tab" id="ptab-m-6" aria-selected="false" aria-controls="panel-6" data-index="5">数据赋能研究</button>
@@ -607,8 +607,8 @@
         <button type="button" class="project-tab project-index-btn" role="tab" id="ptab-3" aria-selected="false" aria-controls="panel-3" data-index="2">
           <span class="idx">03</span>
           <span class="min-w-0">
-            <span class="block text-[15px] font-medium leading-snug">jd-forge</span>
-            <span class="mt-1 block font-mono text-[11px] leading-snug opacity-75">2026.10 — 11</span>
+            <span class="block text-[15px] font-medium leading-snug">hiring-brief</span>
+            <span class="mt-1 block font-mono text-[11px] leading-snug opacity-75">2026.10 — 2026.12</span>
           </span>
         </button>
         <button type="button" class="project-tab project-index-btn" role="tab" id="ptab-4" aria-selected="false" aria-controls="panel-4" data-index="3">
@@ -793,10 +793,10 @@
         <div class="flex flex-col gap-5 border-b border-border pb-7 md:flex-row md:items-start md:justify-between">
           <div class="min-w-0">
             <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-ink">Project 03 — AI 工具开发</p>
-            <h2 class="mt-3 text-2xl font-semibold leading-snug text-foreground md:text-[2rem]">jd-forge · 招聘流程自动化 Skill</h2>
+            <h2 class="mt-3 text-2xl font-semibold leading-snug text-foreground md:text-[2rem]">hiring-brief · 招聘需求洞察与标准化 JD Skill</h2>
             <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground"><span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                2026.10 ~ 2026.11
+                2026.10 ~ 2026.12
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-user" aria-hidden="true"></i>
@@ -804,7 +804,7 @@
               </span></div>
           </div>
           <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
-            <a id="repoLinkJdForge" href="https://github.com/AshXie86/jd-forge" target="_blank" rel="noopener noreferrer"
+            <a id="repoLinkHiringBrief" href="https://github.com/AshXie86/hiring-brief" target="_blank" rel="noopener noreferrer"
                class="btn-spring inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-90">
               <i class="fa-brands fa-github text-sm" aria-hidden="true"></i>
               前往 GitHub 仓库
@@ -816,12 +816,12 @@
 <div class="mb-6">
           <h3 class="mb-3 flex items-baseline gap-2.5 text-sm font-semibold tracking-[0.1em] text-muted-foreground"><span class="font-mono text-[11px] font-normal text-primary-ink">01</span>概述</h3>
           <div class="space-y-3 leading-relaxed text-muted-foreground">
-            <p>面向招聘场景的文档生成工作流：把业务方的口头需求、残缺字段与受限的薪酬信息，转化为可发布、可溯源、可审计的标准 JD。以 Agent Skill 形式实现，方法论本身不依赖特定模型，已在 GitHub 开源。</p>
+            <p>面向招聘场景的「需求梳理 → 市场情报 → 可发布材料」工作流：把业务方的口头需求、残缺字段与受限的薪酬信息，先做缺口诊断、再用可溯源的外部情报补齐，转化为可发布、可溯源、可审计的标准 JD；也支持只做竞品岗位调研、同岗薪资对标与人才 mapping，不产出 JD。以 Agent Skill 形式实现，方法论本身不依赖特定模型，已在 GitHub 开源。</p>
             <ul class="list-disc space-y-2 pl-5">
-              <li>负责将招聘场景中的非结构化输入（口头需求、残缺字段、受限的薪酬信息）拆解为 20 项结构化字段，建立 A/B/C/D 四级置信度标注体系，并设定薪酬构成类字段的置信度上限，避免 Agent 以推断替代事实。</li>
-              <li>负责设计 Intake–Gap–Benchmark–Draft–Review 五阶段处理流程，将单一 JD 产出拆解为 8 项可独立审计的产物文件，实现多轮修改下的上下文可恢复与变更可追溯。</li>
-              <li>负责建立批注式溯源规范，并配套开发 Python 校验脚本，将原文一致性由人工核对转为机器验证。</li>
-              <li>负责在真实招聘场景完成端到端验证，沉淀为可复用技能包，已在 GitHub 开源。</li>
+              <li>负责将招聘场景中的非结构化输入（口头需求、残缺字段、受限的薪酬信息）拆解为 20 项结构化字段，建立 A/B/C/D 四级内部置信度标注体系，并设定薪酬构成类字段的置信度上限；对外 JD 不出现任何来源标注或置信度标签，避免 Agent 以推断替代事实。</li>
+              <li>负责设计 Intake–Gap–Benchmark–Draft–Review 五阶段处理流程与 4 档入口（full 全量 / intel 只调研 / jd 改现有 / edit 迭代）、2 种节奏（fast / strict）：full 档产出 8 项可独立审计的产物文件，intel 档可只交付竞品与薪酬情报、人才 mapping 而不写 JD。</li>
+              <li>负责设计批注式溯源规范并配套 3 个 Python 脚本：init_job.py 按档初始化岗位目录，check_jd.py 做交付前体检（正文 650–750 字、6 区块预算、占位符清单、来源泄漏与用词扫描），verify_note.py 逐行比对发布版与溯源版原文一致性，把校验从人工核对转为机器验证。</li>
+              <li>负责在真实招聘场景完成端到端验证，公开仓库附匿名化运行示例（20 个字段中 9 个已填、11 个刻意留空），以 MIT 协议开源。</li>
             </ul>
           </div>
         </div>
@@ -843,7 +843,7 @@
             </span>
             <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
               <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>
-              竞品岗位调研
+              竞品与薪酬情报
             </span>
             <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground">
               <i class="fa-brands fa-git-alt" aria-hidden="true"></i>
